@@ -22,7 +22,7 @@ export const guideSteps: GuideStep[] = [
   {
     number: '01',
     title: 'Você organiza o pedido',
-    body: 'Reúna ocasião, data (se já houver), local, número aproximado de convidados, estilo, cores e referências. Nesta prévia, o formulário faz isso em cinco etapas e gera um resumo copiável que você pode revisar antes de conversar com a Thais.',
+    body: 'Reúna ocasião, data (se já houver), local, número aproximado de convidados, estilo, cores e referências. O formulário organiza suas escolhas em seis etapas, com uma revisão final e um resumo para copiar antes de conversar com a Thais.',
     status: 'previa',
   },
   {
@@ -34,13 +34,13 @@ export const guideSteps: GuideStep[] = [
   {
     number: '03',
     title: 'Degustação',
-    body: 'A degustação aparece nos destaques do Instagram do atelier. Formato, custo, horários e regras ainda não foram verificados — pergunte à Thais se faz sentido para o seu pedido.',
+    body: 'A degustação aparece nos destaques do Instagram do atelier. Consulte a Thais sobre como funciona a degustação, os horários e as condições.',
     status: 'a_confirmar',
   },
   {
     number: '04',
     title: 'Produção e entrega',
-    body: 'Prazo de produção, retirada, entrega ou montagem no local, formas de pagamento e demais condições serão informados pela Thais no orçamento. Nada disso está confirmado publicamente até o fechamento desta prévia.',
+    body: 'Prazo de produção, retirada, entrega ou montagem no local, formas de pagamento e demais condições serão informados pela Thais no orçamento. Os detalhes serão alinhados diretamente com ela.',
     status: 'a_confirmar',
   },
 ];
@@ -102,7 +102,7 @@ export const faqGroups: FaqGroup[] = [
         question: 'Como funciona o orçamento?',
         status: 'confirmado',
         answer:
-          'A Thais confirmou que trabalha com orçamento personalizado: cada projeto é analisado individualmente. Valores atuais de bolos, fatias, doces e degustação não são publicados. Use o pedido desta prévia para adiantar ocasião, data, local, convidados, estilo e referências; a Thais confirma valor, disponibilidade e detalhes.',
+          'Cada bolo recebe um orçamento personalizado, de acordo com sua celebração. Valores atuais de bolos, fatias, doces e degustação não são publicados. Use o pedido desta prévia para adiantar ocasião, data, local, convidados, estilo e referências; a Thais confirma valor, disponibilidade e detalhes.',
         related: { label: 'Montar meu pedido', href: '/orcamento/' },
       },
       {
@@ -125,7 +125,7 @@ export const faqGroups: FaqGroup[] = [
         question: 'Qual é o jeito mais rápido de pedir orçamento?',
         status: 'previa',
         answer:
-          'Nesta prévia, preencha o pedido em cinco etapas, revise o resumo e copie o texto. Ele não é enviado automaticamente: você decide quando e como conversar com a Thais. Na versão oficial, o envio ao WhatsApp será ativado após validação.',
+          'Nesta prévia, monte o pedido em seis etapas. Ao final, revise e copie o resumo. Ele não é enviado automaticamente: você decide quando e como conversar com a Thais. Na versão oficial, o envio ao WhatsApp será ativado após validação.',
         related: { label: 'Ver o guia de contratação', href: '/guia/' },
       },
     ],
