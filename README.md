@@ -6,3 +6,7 @@ GitHub Pages: build estático em docs/; BASE_PATH=/thais-lacreta-cakes/ e SITE_U
 ### 29/12/2026 19:04 — Evolução 2 · Interface e navegação
 Atualizados hero, estilos, trilho, portfólio e catálogo em src. Dez fotos têm IDs consistentes, com migração de favorito antigo. Astro check aprovado. Validação visual e de gestos na matriz final. Próximo passo, revisão do formulário.
 
+
+### 29/12/2026 19:06 — Evolução 3 · Jornada do pedido
+Em src/pages/orcamento.astro e src/scripts/quote.ts, seis etapas com miniaturas, cores livres, correção direta e quantidades opcionais. Degustação retirada das opções. Canal em src/lib/whatsapp.ts desligado e sem destino. Astro check passou. Próximo passo, alinhar guia, catálogo e FAQ.
+

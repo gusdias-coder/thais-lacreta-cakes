@@ -2807,6 +2807,22 @@ input[type='date'].input {
   gap: 0.5rem;
 }
 
+.quote-add__btn img { width: 3rem; height: 3.6rem; object-fit: cover; flex: none; }
+.quote-mini dd, .quote-form, .quote-sheet, .quote-layout > *, .quote-add__btn, .quote-add__text, .review-block dd { min-width: 0; overflow-wrap: anywhere; }
+.quote-step :is(input, textarea), .quote-step .choice { scroll-margin-block: 105px 3rem; }
+.quote-step .input { font-size: 1rem; min-width: 0; max-width: 100%; }
+.quote-step :is(.choice,.check):focus-within { outline: 2px solid var(--rose-antique); outline-offset: 3px; }
+.quote-section { padding-top: clamp(1.25rem, 3vw, 3rem); }
+@media (min-width:1024px) {
+  .quote-aside { align-self: stretch; }
+  .quote-aside .quote-mini { order: -1; }
+}
+@media (max-width:560px) {
+  .quote-section .container { width: calc(100% - 1.25rem); }
+  .quote-sheet { padding: .9rem; }
+  .stepper__btn .stepper__num { font-size: .8rem; }
+  .quote-step__head .folio { display:none; }
+}
 .quote-add__btn {
   display: flex;
   align-items: center;

@@ -13,11 +13,6 @@ export const site = {
   phoneDisplay: '+55 11 97744-4501',
   phoneRaw: '+5511977444501',
   phoneLocal: '(11) 97744-4501',
-  /**
-   * Número verificado no perfil público. O link direto só será ativado na
-   * versão oficial, após validação em celular. Na prévia não há envio.
-   */
-  whatsappFutureUrl: 'https://wa.me/5511977444501',
   instagramHandle: '@thaislacretacakes',
   instagram: 'https://www.instagram.com/thaislacretacakes/',
   facebook: 'https://www.facebook.com/280560388818632',

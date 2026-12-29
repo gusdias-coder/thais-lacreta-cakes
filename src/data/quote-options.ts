@@ -55,13 +55,7 @@ export const extraOptions = [
     quantityLabel: 'Quantidade aproximada de fatias',
     quantityPlaceholder: 'Ex.: 60',
   },
-  {
-    id: 'degustacao',
-    label: 'Degustação',
-    description: 'Aparece nos destaques do Instagram; formato, custo e horários a confirmar.',
-    quantityLabel: null,
-    quantityPlaceholder: null,
-  },
+
 ] as const;
 
 export const quoteSteps = [

@@ -1,3 +1,4 @@
+import { whatsappDraft } from '../lib/whatsapp';
 import { inspirationsWithMedia, inspirationCategoryLabels } from '../data/inspirations';
 import {
   colorPreferenceOptions,
@@ -45,7 +46,7 @@ interface QuoteState {
 
 type PersistedData = Pick<
   QuoteState,
-  'occasion' | 'date' | 'noDate' | 'city' | 'guests' | 'styles' | 'colors' | 'flavors' | 'otherReferences' | 'extras'
+  'occasion' | 'date' | 'noDate' | 'city' | 'guests' | 'styles' | 'colors' | 'flavors' | 'extras'
 >;
 
 interface QuoteDraft {
@@ -132,6 +133,10 @@ function initQuote(): void {
   const nameInput = form.querySelector<HTMLInputElement>('#quote-name') as HTMLInputElement;
   const contactInput = form.querySelector<HTMLInputElement>('#quote-contact') as HTMLInputElement;
   const observationsInput = form.querySelector<HTMLTextAreaElement>('#quote-observations') as HTMLTextAreaElement;
+  const custom = form.querySelector<HTMLInputElement>('#custom-color')!;
+  const colorField = form.querySelector<HTMLElement>('[data-custom-color]')!;
+  const colorNames = (state: QuoteState) => state.colors.map(id =>
+    id === 'outras' && custom.value.trim() ? custom.value.trim() : labelFor(colorPreferenceOptions, id));
   const styleChecks = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="styles"]'));
   const savedContainer = form.querySelector<HTMLElement>('[data-quote-saved]');
   const savedEmpty = form.querySelector<HTMLElement>('[data-quote-saved-empty]');
@@ -235,7 +240,6 @@ function initQuote(): void {
     form.querySelectorAll<HTMLInputElement>('input[name="flavors"]').forEach((check) => {
       check.checked = data.flavors.includes(check.value);
     });
-    otherRefsInput.value = data.otherReferences;
     extraOptions.forEach((option) => {
       const check = extraCheck(option.id);
       const qty = extraQty(option.id);
@@ -257,7 +261,6 @@ function initQuote(): void {
       styles: state.styles,
       colors: state.colors,
       flavors: state.flavors,
-      otherReferences: state.otherReferences,
       extras: state.extras,
     };
     return { version: 1, step: Math.min(currentStep, 4), data };
@@ -354,6 +357,7 @@ function initQuote(): void {
         const extra = state.extras[option.id];
         if (!extra.checked) return;
         const qtyInput = extraQty(option.id);
+        if (!extra.qty && !qtyInput?.validity.badInput) return;
         const noun = option.id === 'doces' ? 'doces' : 'fatias';
         const error = parseGuests(
           extra.qty,
@@ -392,7 +396,7 @@ function initQuote(): void {
         if ((digits.length === 12 || digits.length === 13) && digits.startsWith('55')) {
           digits = digits.slice(2);
         }
-        if (digits.length !== 10 && digits.length !== 11) {
+        if (!/^\+?[\d\s().-]+$/.test(contact) || !/^[1-9]\d{9,10}$/.test(digits)) {
           errors.push({
             field: 'contact',
             message: 'Informe um WhatsApp válido com DDD (10 ou 11 dígitos) ou um e-mail.',
@@ -504,6 +508,10 @@ function initQuote(): void {
     setAll('[data-mini-styles]', styleLabels.length ? styleLabels.join(', ') : 'A definir');
     setAll('[data-mini-saved]', String(getSavedInspirations().length));
 
+    colorField.hidden = !state.colors.includes('outras');
+    setAll('[data-mini-colors]', colorNames(state).join(', ') || 'A definir');
+    setAll('[data-mini-flavors]', flavorsLabels(state, false).join(', ') || 'A definir');
+    setAll('[data-mini-extras]', extrasLabels(state).join(', ') || 'Sem extras');
     updateStepper();
   };
 
@@ -553,21 +561,21 @@ function initQuote(): void {
     }
 
     const isReview = step === 6;
-    nextButtons.forEach((button) => {
-      const section = button.closest<HTMLElement>('.quote-step');
-      // Os botões de avançar pertencem às etapas 1–5, nunca à revisão.
-      if (!section || Number(section.dataset.step) === 6) return;
+    nextButtons.forEach(button => {
+      const label = button.querySelector('[data-next-label]');
+      if (label) label.textContent = maxReached === 6 ? 'Voltar à revisão' :
+        step === 5 ? 'Revisar pedido' : 'Continuar';
     });
+    if (!isReview) {
+      reviewBlocks?.replaceChildren();
+      outputEl?.replaceChildren();
+      form.querySelector('[data-whatsapp]')?.removeAttribute('href');
+    }
 
     if (isReview) renderReview();
     updateSummary();
 
-    if (isReview) {
-      // Foco vai para o título da revisão, não para campos.
-      if (focus) focusStep(step, scroll);
-    } else if (focus) {
-      focusStep(step, scroll);
-    }
+    if (focus) focusStep(step, scroll);
   };
 
   const openResetDialog = (): void => {
@@ -651,10 +659,15 @@ function initQuote(): void {
           </button>`;
       })
       .join('');
+    const thumbs = document.querySelector<HTMLTemplateElement>('[data-reference-thumbs]')?.content;
+    addGrid.querySelectorAll<HTMLButtonElement>('[data-quote-add-ref]').forEach(button => {
+      const photo = thumbs?.querySelector('[data-thumb="' + button.dataset.quoteAddRef + '"]');
+      if (photo) button.prepend(photo.cloneNode(true));
+    });
   }
 
   /* ---------------------------------------------------------------- */
-  /* Resumo em texto e revisão                                        */
+  /* Resumo comercial em texto e revisão                                        */
   /* ---------------------------------------------------------------- */
 
   const getSavedTitles = (): string[] =>
@@ -667,9 +680,7 @@ function initQuote(): void {
     extraOptions.forEach((option) => {
       const extra = state.extras[option.id];
       if (!extra.checked) return;
-      if (option.id === 'doces') items.push(`Doces finos artesanais (aprox. ${extra.qty || 'quantidade a definir'})`);
-      else if (option.id === 'fatias') items.push(`Fatias personalizadas para convidados (aprox. ${extra.qty || 'quantidade a definir'})`);
-      else items.push('Degustação (regras a confirmar)');
+      items.push(option.label + (extra.qty ? ' (aprox. ' + extra.qty + ')' : ' (quantidade a definir)'));
     });
     return items;
   };
@@ -689,32 +700,35 @@ function initQuote(): void {
       ? 'Ainda não tenho data definida'
       : `${state.date ? formatDateBR(state.date) : 'A definir'} (disponibilidade a confirmar)`;
     const styles = state.styles.map((style) => labelFor(stylePreferenceOptions, style));
-    const colors = state.colors.map((color) => labelFor(colorPreferenceOptions, color));
-    const flavors = flavorsLabels(state, false);
+    const colors = colorNames(state);
+    const flavors = flavorsLabels(state, true);
     const saves = getSavedTitles();
     const extras = extrasLabels(state);
 
     const lines = [
       'Olá, Thais! Gostaria de solicitar um orçamento.',
       '',
-      `— Ocasião: ${occasionLabel}`,
-      `— Data desejada: ${dateText}`,
-      `— Local: ${state.city.trim() || 'A definir'}`,
-      `— Convidados: cerca de ${state.guests.trim() || 'a definir'}`,
-      `— Estilo visual: ${styles.length ? styles.join(', ') : 'A definir'}`,
-      `— Cores: ${colors.length ? colors.join(', ') : 'A definir'}`,
-      `— Sabores de interesse: ${flavors.length ? flavors.join('; ') : 'A definir'}`,
-      `— Restrições alimentares: ${state.restrictions.trim() || 'Nenhuma informada'}`,
-      `— Inspirações salvas: ${saves.length ? saves.join('; ') : 'Nenhuma salva'}`,
-      `— Outras referências: ${state.otherReferences.trim() || 'Nenhuma informada'}`,
-      `— Também tenho interesse em: ${extras.length ? extras.join('; ') : 'Nenhum complemento por enquanto'}`,
-      `— Observações: ${state.observations.trim() || 'Nenhuma'}`,
-      `— Nome: ${state.name.trim()}`,
-      `— Contato: ${state.contact.trim()}`,
+      'EVENTO',
+      occasionLabel + ' · ' + dateText,
+      state.city.trim() + ' · cerca de ' + state.guests + ' convidados',
       '',
-      '[Prévia demonstrativa — esta mensagem não foi enviada. Valores, disponibilidade e condições serão confirmados pela Thais.]',
+      'BOLO E MESA',
+      'Estilo: ' + styles.join(', '),
+      colors.length && 'Cores: ' + colors.join(', '),
+      flavors.length && 'Sabores de interesse: ' + flavors.join('; '),
+      state.restrictions.trim().length && 'Restrições a avaliar: ' + state.restrictions.trim(),
+      saves.length && 'Inspirações ilustrativas: ' + saves.join('; '),
+      state.otherReferences.trim().length && 'Referências: ' + state.otherReferences.trim(),
+      extras.length && 'Complementos: ' + extras.join('; '),
+      state.observations.trim().length && 'Observações: ' + state.observations.trim(),
+      '',
+      'CONTATO',
+      state.name.trim() + ' · ' + state.contact.trim(),
+      '',
+      'Poderia confirmar a disponibilidade, o valor e as condições?',
+      '[Prévia demonstrativa · sem envio ou reserva.]',
     ];
-    return lines.join('\n');
+    return lines.filter(line => line !== 0).join('\n');
   };
 
   const renderReview = (): void => {
@@ -725,7 +739,7 @@ function initQuote(): void {
       ? 'Ainda não tenho data definida'
       : `${state.date ? formatDateBR(state.date) : 'A definir'} · disponibilidade a confirmar`;
     const styleLabels = state.styles.map((style) => labelFor(stylePreferenceOptions, style));
-    const colorLabels = state.colors.map((color) => labelFor(colorPreferenceOptions, color));
+    const colorLabels = colorNames(state);
     const flavorText = flavorsLabels(state, true);
     const saves = getSavedTitles();
     const extras = extrasLabels(state);
@@ -804,6 +818,13 @@ function initQuote(): void {
       .join('');
 
     outputEl.textContent = buildSummaryText();
+    const channel = form.querySelector<HTMLAnchorElement>('[data-whatsapp]');
+    const destination = whatsappDraft(outputEl.textContent);
+    if (channel) {
+      channel.hidden = !destination;
+      if (destination) channel.href = destination;
+      else channel.removeAttribute('href');
+    }
     if (feedbackEl) feedbackEl.textContent = '';
     if (copyLabel) copyLabel.textContent = 'Copiar solicitação';
   };
@@ -912,6 +933,12 @@ function initQuote(): void {
           if (naoSei) naoSei.checked = false;
         }
       }
+      if (target.name === 'flavors' && target.checked) {
+        const exclusive = ['sem_preferencia', 'prefiro_conversar'];
+        form.querySelectorAll<HTMLInputElement>('input[name="flavors"]').forEach(item => {
+          if (item !== target && (exclusive.includes(target.value) || exclusive.includes(item.value))) item.checked = false;
+        });
+      }
       if (target.matches('[data-extra-check]')) {
         syncExtra(target.value as ExtraId);
       }
@@ -921,6 +948,12 @@ function initQuote(): void {
     saveDraft();
   };
 
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing || !(event.target instanceof HTMLInputElement)) return;
+    event.preventDefault();
+    form.querySelector<HTMLButtonElement>('.is-active [data-next]')?.click();
+  });
   form.addEventListener('input', onFormChange);
   form.addEventListener('change', onFormChange);
 
@@ -937,12 +970,12 @@ function initQuote(): void {
         return;
       }
       clearErrors();
-      if (currentStep < 5) {
+      if (currentStep < 5 && maxReached < 6) {
         const next = currentStep + 1;
         maxReached = Math.max(maxReached, next);
         goToStep(next);
         saveDraft();
-      } else if (currentStep === 5) {
+      } else {
         const allErrors = validateAllSteps();
         if (allErrors.length > 0) {
           const firstStep = allErrors[0].step;
@@ -984,11 +1017,10 @@ function initQuote(): void {
     if (savedContainer) {
       const removeBtn = target.closest<HTMLButtonElement>('[data-quote-remove-ref]');
       if (removeBtn) {
-        removeInspiration(removeBtn.dataset.quoteRemoveRef || '');
+        const removedId = removeBtn.dataset.quoteRemoveRef || '';
+        removeInspiration(removedId);
         if (refsFeedback) refsFeedback.textContent = '';
-        renderSavedRefs();
-        updateSummary();
-        saveDraft();
+        addGrid?.querySelector<HTMLButtonElement>('[data-quote-add-ref="' + CSS.escape(removedId) + '"]')?.focus();
         return;
       }
     }
@@ -1008,9 +1040,6 @@ function initQuote(): void {
             ? ''
             : 'Não foi possível gravar neste navegador; a seleção vale só nesta aba.';
         }
-        renderSavedRefs();
-        updateSummary();
-        saveDraft();
         // Mantém o foco no botão equivalente após a regravação da grade.
         const nextBtn = addGrid.querySelector<HTMLButtonElement>(`[data-quote-add-ref="${CSS.escape(id)}"]`);
         nextBtn?.focus();
@@ -1082,6 +1111,7 @@ function initQuote(): void {
   storageOK = canUseLocalStorage();
   if (!storageOK) showStorageWarning();
 
+  form.reset();
   dateInput.min = todayISO();
 
   const rawDraft = storageOK ? readJson<unknown>(QUOTE_KEY, null) : null;
@@ -1098,7 +1128,6 @@ function initQuote(): void {
         styles: Array.isArray(data.styles) ? data.styles.filter((v): v is string => typeof v === 'string') : [],
         colors: Array.isArray(data.colors) ? data.colors.filter((v): v is string => typeof v === 'string') : [],
         flavors: Array.isArray(data.flavors) ? data.flavors.filter((v): v is string => typeof v === 'string') : [],
-        otherReferences: typeof data.otherReferences === 'string' ? data.otherReferences : '',
         extras: {
           doces: {
             checked: Boolean(data.extras?.doces?.checked),
@@ -1107,10 +1136,6 @@ function initQuote(): void {
           fatias: {
             checked: Boolean(data.extras?.fatias?.checked),
             qty: typeof data.extras?.fatias?.qty === 'string' ? data.extras.fatias.qty : '',
-          },
-          degustacao: {
-            checked: Boolean(data.extras?.degustacao?.checked),
-            qty: '',
           },
         },
       };
@@ -1123,10 +1148,8 @@ function initQuote(): void {
           restored.styles.length ||
           restored.colors.length ||
           restored.flavors.length ||
-          restored.otherReferences.trim() ||
           restored.extras.doces.checked ||
           restored.extras.fatias.checked ||
-          restored.extras.degustacao.checked ||
           restored.extras.doces.qty ||
           restored.extras.fatias.qty,
       );
@@ -1136,6 +1159,9 @@ function initQuote(): void {
         currentStep = Number.isInteger(savedStep) ? Math.min(4, Math.max(1, savedStep)) : 1;
         maxReached = currentStep;
         if (draftBanner) draftBanner.hidden = false;
+        saveDraft(); // descarta campos livres de rascunhos antigos
+      } else {
+        removeKey(QUOTE_KEY);
       }
     }
   }
