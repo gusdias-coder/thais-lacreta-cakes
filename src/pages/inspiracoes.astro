@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/galeria.css';
 import PageIntro from '../components/PageIntro.astro';
 import MediaFrame from '../components/MediaFrame.astro';
 import StatusBadge from '../components/StatusBadge.astro';
@@ -91,6 +93,11 @@ const countFor = (id: string) => (id === 'todas' ? inspirationsWithMedia.length 
             Limpar seleção
           </button>
         </div>
+        <template data-saved-thumbs>
+          {inspirationsWithMedia.map(item => (
+            <Image src={item.media.image} width={112} height={132} format="webp" alt="" data-thumb={item.id} />
+          ))}
+        </template>
         <ul class="saved-chips" data-saved-chips aria-label="Inspirações salvas"></ul>
         <div class="saved-panel__foot">
           <p class="small text-muted">As direções salvas entram automaticamente na etapa de referências do pedido.</p>

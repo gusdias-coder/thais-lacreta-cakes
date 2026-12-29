@@ -38,6 +38,8 @@ const {
     src={image}
     alt={alt}
     formats={['avif', 'webp']}
+    fallbackFormat="webp"
+    quality={priority ? 77 : 72}
     widths={widths}
     sizes={sizes}
     loading={loading}

@@ -1,7 +1,6 @@
 import { inspirationsWithMedia } from '../data/inspirations';
 import {
   INSPIRATIONS_EVENT,
-  MAX_INSPIRATIONS,
   clearInspirations,
   getSavedInspirations,
   removeInspiration,
@@ -69,10 +68,11 @@ function setupSavedPanel(): void {
       .map((item) => {
         const title = escapeHtml(item.title);
         const id = escapeHtml(item.id);
-        const thumb = escapeHtml(item.media.image.src);
+        const thumb = document.querySelector<HTMLTemplateElement>('[data-saved-thumbs]')?.content
+          .querySelector<HTMLImageElement>('[data-thumb="' + id + '"]')?.src;
         return `
           <li class="saved-chip">
-            <img class="saved-chip__thumb" src="${thumb}" alt="" width="44" height="52" loading="lazy" decoding="async" />
+            <img class="saved-chip__thumb" src="${escapeHtml(thumb || item.media.image.src)}" alt="" width="44" height="52" loading="lazy" decoding="async" />
             <span class="saved-chip__name">${title}</span>
             <button class="saved-chip__remove" type="button" data-remove-inspiration="${id}" aria-label="Remover ${title} das inspirações salvas">
               <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
@@ -109,7 +109,6 @@ function setupSavedPanel(): void {
 function init(): void {
   setupTabs();
   setupSavedPanel();
-  void MAX_INSPIRATIONS;
 }
 
 if (document.readyState === 'loading') {

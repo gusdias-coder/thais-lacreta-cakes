@@ -1,7 +1,6 @@
 ---
-import '@fontsource-variable/cormorant-garamond/index.css';
-import '@fontsource-variable/cormorant-garamond/wght-italic.css';
-import '@fontsource-variable/manrope/index.css';
+import displayFont from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
+import bodyFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/pages.css';
 
@@ -35,6 +34,8 @@ const robots = noindex ? 'noindex, nofollow, noarchive' : 'index, follow';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
@@ -45,6 +46,16 @@ const robots = noindex ? 'noindex, nofollow, noarchive' : 'index, follow';
     <link rel="icon" type="image/svg+xml" href={toBase('/favicon.svg')} />
     <link rel="apple-touch-icon" href={toBase('/favicon.svg')} />
 
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: fullTitle,
+      description,
+      url: canonical.href,
+      inLanguage: 'pt-BR',
+      image: { '@type': 'ImageObject', url: ogImage.href, caption: ogImageAlt },
+      isPartOf: { '@type': 'WebSite', name: 'Thais Lacreta Cakes · Prévia demonstrativa', url: new URL(toBase('/'), Astro.site).href },
+    }).replaceAll('<', '\\u003c')} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Thais Lacreta Cakes — Prévia demonstrativa" />

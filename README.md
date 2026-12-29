@@ -14,3 +14,7 @@ Em src/pages/orcamento.astro e src/scripts/quote.ts, seis etapas com miniaturas,
 ### 29/12/2026 19:07 — Evolução 4 · Conteúdo comercial
 Início, catálogo, atelier, guia e FAQ agora orientam o pedido por referências, sem tratar degustação como serviço disponível. Revisão com catálogo interno e Astro check. Próximo passo, otimização e build.
 
+
+### 29/12/2026 19:09 — Evolução 5 · Mídias e metadados
+As 13 imagens de src/assets/images conferem por hash com o banco Pexels inventariado. Astro check sem erros, build de oito páginas em dist com 138 AVIF, 148 WebP e três fontes locais. CSS por grupo de rotas, JSON-LD WebPage em BaseLayout. Próximo passo, medir e testar no subdiretório.
+
