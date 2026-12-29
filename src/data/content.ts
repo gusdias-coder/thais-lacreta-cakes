@@ -33,8 +33,8 @@ export const guideSteps: GuideStep[] = [
   },
   {
     number: '03',
-    title: 'Degustação',
-    body: 'A degustação aparece nos destaques do Instagram do atelier. Consulte a Thais sobre como funciona a degustação, os horários e as condições.',
+    title: 'Sabores e acabamentos',
+    body: 'Converse sobre os sabores disponíveis, o tamanho do bolo e o acabamento. Se quiser provar antes de escolher, pergunte se há degustação para a sua data.',
     status: 'a_confirmar',
   },
   {
@@ -70,7 +70,7 @@ export const prepareChecklist = [
   'Anote a cidade ou o local da celebração e uma estimativa de convidados.',
   'Salve no catálogo as inspirações que combinam com o estilo e as cores que você imagina.',
   'Pense em sabores de sua preferência e registre restrições alimentares para a Thais avaliar.',
-  'Considere se quer incluir doces finos, fatias personalizadas ou degustação na conversa.',
+  'Se você é cerimonialista, reúna as escolhas do casal e indique nas observações quem acompanha o orçamento.',
   'Revise o resumo com calma: ele organiza o pedido, mas não confirma disponibilidade, preço nem reserva.',
 ];
 
@@ -125,7 +125,7 @@ export const faqGroups: FaqGroup[] = [
         question: 'Qual é o jeito mais rápido de pedir orçamento?',
         status: 'previa',
         answer:
-          'Nesta prévia, monte o pedido em seis etapas. Ao final, revise e copie o resumo. Ele não é enviado automaticamente: você decide quando e como conversar com a Thais. Na versão oficial, o envio ao WhatsApp será ativado após validação.',
+          'Nesta prévia, monte o pedido em seis etapas. Ao final, revise e copie o resumo. Ele não é enviado automaticamente: você decide quando e como conversar com a Thais. A data e as condições dependem de confirmação da Thais.',
         related: { label: 'Ver o guia de contratação', href: '/guia/' },
       },
     ],
@@ -175,7 +175,7 @@ export const faqGroups: FaqGroup[] = [
         question: 'Há degustação? Como funciona?',
         status: 'a_confirmar',
         answer:
-          'A degustação aparece nos destaques do Instagram do atelier, mas formato, custo, horários e regras não foram verificados. Marque o interesse no pedido para que a Thais explique como funciona.',
+          'A degustação aparece nos destaques do Instagram do atelier, mas formato, custo, horários e regras não foram verificados. Pergunte à Thais se há degustação para o seu evento.',
       },
     ],
   },

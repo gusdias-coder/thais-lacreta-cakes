@@ -10,3 +10,7 @@ Atualizados hero, estilos, trilho, portfólio e catálogo em src. Dez fotos têm
 ### 29/12/2026 19:06 — Evolução 3 · Jornada do pedido
 Em src/pages/orcamento.astro e src/scripts/quote.ts, seis etapas com miniaturas, cores livres, correção direta e quantidades opcionais. Degustação retirada das opções. Canal em src/lib/whatsapp.ts desligado e sem destino. Astro check passou. Próximo passo, alinhar guia, catálogo e FAQ.
 
+
+### 29/12/2026 19:07 — Evolução 4 · Conteúdo comercial
+Início, catálogo, atelier, guia e FAQ agora orientam o pedido por referências, sem tratar degustação como serviço disponível. Revisão com catálogo interno e Astro check. Próximo passo, otimização e build.
+

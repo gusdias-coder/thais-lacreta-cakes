@@ -22,26 +22,27 @@ const countFor = (id: string) => (id === 'todas' ? inspirationsWithMedia.length 
 
 <BaseLayout
   title="Inspirações"
-  description="Catálogo de inspirações da prévia Thais Lacreta Cakes: serviços confirmados, dez direções visuais ilustrativas para salvar e levar ao orçamento, sabores históricos do Festival de Fatias 2026 e degustação."
+  description="Catálogo de inspirações da prévia Thais Lacreta Cakes: serviços confirmados, dez direções visuais ilustrativas para salvar e levar ao orçamento, sabores históricos do Festival de Fatias 2026."
   ogImageAlt="Bolo rosé de dois andares com flores, imagem ilustrativa Pexels."
 >
   <PageIntro
     folio="Fólio 03 — Catálogo de inspirações"
     title="Direções para"
     accent="o seu bolo."
-    lead="Serviços que já são confirmados, direções visuais para você reconhecer o que gosta e um registro honesto do que ainda depende de conversa com a Thais. Salve o que combinar com você e leve para o pedido."
+    lead="Salve o que chamou sua atenção, como as flores, a altura ou a combinação de cores. Suas escolhas aparecem no pedido."
     tone="ivory"
   >
     <div class="notice" data-reveal style="--reveal-delay: 160ms" role="note">
       <Icon name="bookmark" size={20} />
       <div>
-        <p class="notice__title">Um catálogo de direções, não de produtos cadastrados</p>
+        <p class="notice__title">Fotos de referência</p>
         <p class="small">
           As imagens são ilustrativas (Pexels) e ajudam a nomear estilo, clima e cores. Salvar uma inspiração não
           reserva data nem confirma um modelo: a Thais desenha cada projeto sob medida.
         </p>
       </div>
     </div>
+    <a class="text-link" href="#catalogo">Ir às dez inspirações <Icon name="arrow-down" size={16} /></a>
   </PageIntro>
 
   <!-- SERVIÇOS CONFIRMADOS -->
@@ -49,19 +50,18 @@ const countFor = (id: string) => (id === 'todas' ? inspirationsWithMedia.length 
     <div class="container">
       <div class="section-head section-head--split" data-reveal>
         <div>
-          <p class="eyebrow">O que já é confirmado</p>
-          <h2 class="h2" id="services-title">Serviços do atelier, <em>sem letras miúdas.</em></h2>
+          <p class="eyebrow">O que você pode escolher</p>
+          <h2 class="h2" id="services-title">O bolo e <em>a mesa de doces.</em></h2>
         </div>
         <p class="small text-muted">
-          Cada ficha indica o que a empresa já confirmou publicamente e o que ainda está em verificação. Os selos
-          “Confirmado” e “A confirmar” aparecem por extenso.
+          Se quiser incluir doces ou fatias, indique uma quantidade aproximada no pedido ou combine depois com a Thais.
         </p>
       </div>
 
       <div class="services__grid">
         {
           confirmedServices.map((service, index) => (
-            <article class:list={['service-card', { 'service-card--pending': service.status === 'a_confirmar' }]} data-reveal style={`--reveal-delay: ${(index % 3) * 80}ms`}>
+            <article class="service-card" data-reveal style={`--reveal-delay: ${(index % 3) * 80}ms`}>
               <div class="service-card__top">
                 <span class="folio">{String(index + 1).padStart(2, '0')}</span>
                 <StatusBadge status={service.status} />
@@ -255,26 +255,18 @@ const countFor = (id: string) => (id === 'todas' ? inspirationsWithMedia.length 
     </div>
   </section>
 
-  <!-- DEGUSTAÇÃO + CTA -->
-  <section class="cta-band cta-band--tasting on-dark" aria-labelledby="tasting-title">
+  <section class="cta-band on-dark" aria-labelledby="choices-title">
     <FloralBranch class="cta-band__branch" />
     <div class="container cta-band__inner" data-reveal>
-      <div class="cta-band__badge">
-        <StatusBadge status="a_confirmar" />
-      </div>
-      <p class="eyebrow eyebrow--plain">Degustação</p>
-      <h2 class="h2 cta-band__title" id="tasting-title">Quer sentir os sabores <em>antes de decidir?</em></h2>
-      <p class="lead cta-band__lead">
-        A degustação aparece nos destaques do Instagram do atelier. Formato, custo, horários e regras ainda não foram
-        verificados — por isso não prometemos nada aqui. Marque o interesse no pedido ou pergunte diretamente à Thais.
-      </p>
+      <h2 class="h2 cta-band__title" id="choices-title">O que você quer <em>levar para a festa?</em></h2>
+      <p class="lead cta-band__lead">Reúna suas fotos preferidas e indique quais sabores gostaria de consultar com a Thais.</p>
       <div class="cta-band__actions">
         <a class="btn btn--light" href={toBase('/orcamento/')}>
           Montar meu pedido
           <Icon name="arrow-right" size={16} />
         </a>
-        <a class="btn btn--ghost-light" href={toBase('/guia/#degustacao')}>
-          Entender o que está a confirmar
+        <a class="btn btn--ghost-light" href={toBase('/perguntas-frequentes/')}>
+          Ver dúvidas frequentes
         </a>
       </div>
       <p class="fine-print cta-band__note">

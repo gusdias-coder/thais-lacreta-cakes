@@ -95,7 +95,7 @@ export const inspirations: Inspiration[] = [
     title: 'Dezessete em rosé',
     category: 'celebracoes',
     service: 'Bolos de aniversários, 15 anos, batizados e eventos',
-    blurb: 'Paleta rosé com pérolas e rosas para uma celebração de 15 anos.',
+    blurb: 'Pérolas e rosas em tons de rosa para a mesa de aniversário.',
     tags: ['15 anos', 'Floral'],
     portfolioId: 'dezessete-em-rose',
   },
@@ -161,12 +161,7 @@ export const confirmedServices = [
   },
   {
     title: 'Doces finos artesanais',
-    detail: 'Para mesa de doces. Tipos disponíveis e valores ainda não foram confirmados.',
-    status: 'a_confirmar' as const,
-  },
-  {
-    title: 'Degustação',
-    detail: 'Aparece nos destaques do Instagram do atelier. Formato, custo e horários ainda não foram verificados.',
-    status: 'a_confirmar' as const,
+    detail: 'Escolha com a Thais os tipos de doces e a quantidade para a mesa da festa.',
+    status: 'confirmado' as const,
   },
 ];
