@@ -1,0 +1,28 @@
+{
+  "name": "site-thais-lacreta-previa",
+  "version": "1.0.0-preview.1",
+  "private": true,
+  "type": "module",
+  "description": "Prévia demonstrativa e privada do site da Thais Lacreta Cakes (não oficial).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test:e2e": "playwright test",
+    "test:report": "playwright show-report"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "astro": "5.18.2",
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3"
+  }
+}

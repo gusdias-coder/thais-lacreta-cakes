@@ -1,0 +1,656 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import MediaFrame from '../components/MediaFrame.astro';
+import Icon from '../components/Icon.astro';
+import { images } from '../data/images';
+import {
+  colorPreferenceOptions,
+  extraOptions,
+  flavorPreferenceOptions,
+  occasionOptions,
+  quoteSteps,
+  stylePreferenceOptions,
+} from '../data/quote-options';
+import { toBase } from '../lib/paths';
+---
+
+<BaseLayout
+  title="Pedido de orçamento — prévia demonstrativa"
+  description="Monte seu pedido de orçamento para a Thais Lacreta Cakes em cinco etapas: ocasião, local e convidados, estilo e sabores, referências e contato. Revise, copie ou baixe o texto — nada é enviado nesta prévia."
+  ogImageAlt="Bolo branco de três andares com flores, imagem ilustrativa Pexels."
+>
+  <div class="demo-strip" role="note">
+    <div class="container demo-strip__inner">
+      <span class="badge badge--previa">Prévia demonstrativa</span>
+      <p class="small">
+        Este pedido é um exercício local: <strong>nada é enviado à Thais</strong> e nenhum dado sai do seu navegador. Ao
+        final, você revisa, copia ou baixa o texto e decide quando conversar.
+      </p>
+    </div>
+  </div>
+
+  <PageIntro
+    folio="Fólio 04 — Pedido de orçamento"
+    title="Seu pedido,"
+    accent="em poucos gestos."
+    lead="Cinco etapas curtas para organizar ocasião, local, convidados, estilo, referências e contato. Você pode voltar, editar e revisar quantas vezes quiser antes de copiar."
+    tone="ivory"
+  />
+
+  <section class="section section--pearl quote-section" aria-labelledby="quote-form-title">
+    <div class="container quote-layout">
+      <!-- COLUNA LATERAL (DESKTOP) -->
+      <aside class="quote-aside" aria-label="Sobre este pedido">
+        <div class="quote-aside__sticky">
+          <h2 class="sr-only" id="quote-form-title">Montar pedido de orçamento</h2>
+          <p class="eyebrow">Pedido demonstrativo</p>
+          <p class="quote-aside__statement">
+            Um pedido organizado <em>facilita a conversa.</em>
+          </p>
+          <p class="small text-muted">
+            Você não precisa ter todas as respostas. “Ainda não sei” e “Ainda não tenho data definida” são respostas
+            válidas — a Thais confirma o que faltar.
+          </p>
+
+          <figure class="quote-aside__figure">
+            <MediaFrame
+              image={images['texture-tulle']}
+              alt="Detalhe de tule bordado branco em vestido de noiva."
+              ratio="16 / 10"
+              position="50% 40%"
+              sizes="(min-width: 1024px) 28vw, 100vw"
+              widths={[360, 480, 640, 800]}
+            />
+            <figcaption class="small text-muted">
+              <span class="tag tag--illustrative">Ilustrativa · Pexels</span>
+              <span>Renda, bordado e tule: referências de textura, não de produto.</span>
+            </figcaption>
+          </figure>
+
+          <div class="quote-note">
+            <Icon name="check" size={18} />
+            <div>
+              <p class="quote-note__title">Nada é enviado</p>
+              <p class="small">
+                O texto final é copiado ou baixado por você. Nenhuma mensagem, reserva ou pagamento é simulado como
+                confirmado.
+              </p>
+            </div>
+          </div>
+
+          <dl class="quote-mini" aria-label="Resumo do pedido">
+            <div>
+              <dt>Ocasião</dt>
+              <dd data-mini-occasion>A definir</dd>
+            </div>
+            <div>
+              <dt>Data</dt>
+              <dd data-mini-date>A definir</dd>
+            </div>
+            <div>
+              <dt>Local</dt>
+              <dd data-mini-city>A definir</dd>
+            </div>
+            <div>
+              <dt>Convidados</dt>
+              <dd data-mini-guests>A definir</dd>
+            </div>
+            <div>
+              <dt>Estilo</dt>
+              <dd data-mini-styles>A definir</dd>
+            </div>
+            <div>
+              <dt>Inspirações salvas</dt>
+              <dd data-mini-saved>0</dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+
+      <!-- FOLHA DO FORMULÁRIO -->
+      <div class="quote-sheet-wrap">
+        <noscript>
+          <div class="notice notice--warning" role="note">
+            <Icon name="sparkle" size={20} />
+            <div>
+              <p class="notice__title">Ative o JavaScript para montar o pedido</p>
+              <p class="small">
+                As etapas abaixo estão visíveis, mas validação, rascunho, revisão e cópia precisam de JavaScript. Nada
+                é enviado mesmo com JavaScript ativo.
+              </p>
+            </div>
+          </div>
+        </noscript>
+
+        <div class="quote-sheet" data-quote-sheet>
+          <div class="quote-top">
+            <div class="quote-top__status">
+              <p class="quote-step-label" data-step-label>Etapa 1 de 6 · A ocasião</p>
+              <div class="quote-progress" aria-hidden="true"><span data-progress-bar></span></div>
+            </div>
+            <ol class="stepper" data-stepper aria-label="Etapas do pedido">
+              {
+                quoteSteps.map((step, index) => (
+                  <li>
+                    <button
+                      class="stepper__btn"
+                      type="button"
+                      data-step-target={step.id}
+                      aria-current={index === 0 ? 'step' : undefined}
+                      disabled={index !== 0}
+                    >
+                      <span class="stepper__num">{String(step.id).padStart(2, '0')}</span>
+                      <span class="stepper__name">{step.short}</span>
+                    </button>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+
+          <div class="quote-draft" data-draft-banner role="status" hidden>
+            <Icon name="check" size={16} />
+            <p class="small">
+              <strong>Rascunho restaurado deste navegador.</strong> Dados de contato, observações e restrições não são
+              salvos: preencha-os novamente ao chegar nessas etapas.
+            </p>
+            <button class="text-link" type="button" data-quote-reset>Começar do zero</button>
+          </div>
+
+          <p class="quote-storage-warning small" data-storage-warning role="status" hidden>
+            Não foi possível usar o armazenamento local neste navegador. O rascunho vale só nesta aba e será perdido ao
+            recarregar.
+          </p>
+
+          <details class="quote-mobile-summary">
+            <summary>
+              <span>Ver resumo do pedido</span>
+              <Icon name="chevron-down" size={16} />
+            </summary>
+            <dl class="quote-mini quote-mini--mobile" aria-label="Resumo do pedido">
+              <div><dt>Ocasião</dt><dd data-mini-occasion>A definir</dd></div>
+              <div><dt>Data</dt><dd data-mini-date>A definir</dd></div>
+              <div><dt>Local</dt><dd data-mini-city>A definir</dd></div>
+              <div><dt>Convidados</dt><dd data-mini-guests>A definir</dd></div>
+              <div><dt>Estilo</dt><dd data-mini-styles>A definir</dd></div>
+              <div><dt>Inspirações salvas</dt><dd data-mini-saved>0</dd></div>
+            </dl>
+          </details>
+
+          <form class="quote-form" data-quote-form novalidate>
+            <div class="form-alert" data-error-summary role="alert" tabindex="-1" hidden>
+              <p class="form-alert__title">Revise os campos destacados:</p>
+              <ul data-error-list></ul>
+            </div>
+
+            <!-- ETAPA 1 -->
+            <section class="quote-step is-active" data-step="1" aria-labelledby="step-1-title">
+              <header class="quote-step__head">
+                <span class="folio">Etapa 01</span>
+                <h2 class="h2" id="step-1-title" tabindex="-1" data-step-title>A ocasião</h2>
+                <p class="lead">Conte o momento que você está celebrando.</p>
+              </header>
+
+              <fieldset class="field" data-field="occasion" aria-describedby="err-occasion">
+                <legend class="field__label">
+                  Qual é a ocasião? <span class="req" aria-hidden="true">*</span>
+                </legend>
+                <div class="choice-grid choice-grid--2">
+                  {
+                    occasionOptions.map((option) => (
+                      <label class="choice choice--radio">
+                        <input type="radio" name="occasion" value={option.id} required />
+                        <span class="choice__body">
+                          <span class="choice__title">{option.label}</span>
+                          <span class="choice__hint">{option.hint}</span>
+                        </span>
+                      </label>
+                    ))
+                  }
+                </div>
+                <p class="field-error" id="err-occasion" data-error-for="occasion" hidden></p>
+              </fieldset>
+
+              <fieldset class="field" data-field="date" aria-describedby="err-date">
+                <legend class="field__label">Você já tem uma data em mente?</legend>
+                <div class="field__date">
+                  <div>
+                    <label class="field__sub-label" for="quote-date">Data do evento</label>
+                    <input
+                      class="input"
+                      type="date"
+                      id="quote-date"
+                      name="date"
+                      data-date-input
+                      aria-describedby="quote-date-help err-date"
+                    />
+                    <p class="field__help" id="quote-date-help">
+                      Pode ser uma estimativa. A disponibilidade será confirmada pela Thais.
+                    </p>
+                  </div>
+                  <label class="check check--card">
+                    <input type="checkbox" name="noDate" value="sim" data-no-date />
+                    <span>
+                      <strong>Ainda não tenho data definida</strong>
+                      <span class="small text-muted">Tudo bem — marque esta opção e siga em frente.</span>
+                    </span>
+                  </label>
+                </div>
+                <p class="field-error" id="err-date" data-error-for="date" hidden></p>
+              </fieldset>
+
+              <div class="quote-nav">
+                <span></span>
+                <button class="btn btn--primary" type="button" data-next>
+                  <span data-next-label>Continuar</span>
+                  <Icon name="arrow-right" size={16} />
+                </button>
+              </div>
+            </section>
+
+            <!-- ETAPA 2 -->
+            <section class="quote-step" data-step="2" aria-labelledby="step-2-title">
+              <header class="quote-step__head">
+                <span class="folio">Etapa 02</span>
+                <h2 class="h2" id="step-2-title" tabindex="-1" data-step-title>O encontro</h2>
+                <p class="lead">Onde e para quantas pessoas será a festa.</p>
+              </header>
+
+              <div class="field" data-field="city">
+                <label class="field__label" for="quote-city">
+                  Cidade ou local da celebração <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="input"
+                  type="text"
+                  id="quote-city"
+                  name="city"
+                  maxlength="120"
+                  autocomplete="address-level2"
+                  placeholder="Ex.: São Paulo, SP — ou o nome do espaço"
+                  aria-describedby="quote-city-help err-city"
+                />
+                <p class="field__help" id="quote-city-help">
+                  Bairro ou nome do espaço ajudam a Thais a entender a logística. Não é necessário endereço completo.
+                </p>
+                <p class="field-error" id="err-city" data-error-for="city" hidden></p>
+              </div>
+
+              <div class="field" data-field="guests">
+                <label class="field__label" for="quote-guests">
+                  Número aproximado de convidados <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="input input--short"
+                  type="number"
+                  id="quote-guests"
+                  name="guests"
+                  min="1"
+                  max="100000"
+                  step="1"
+                  inputmode="numeric"
+                  placeholder="Ex.: 120"
+                  aria-describedby="quote-guests-help err-guests"
+                />
+                <p class="field__help" id="quote-guests-help">
+                  Uma estimativa basta. Se ainda não souber, use o número de pessoas que você imagina hoje.
+                </p>
+                <p class="field-error" id="err-guests" data-error-for="guests" hidden></p>
+              </div>
+
+              <div class="quote-nav">
+                <button class="btn btn--outline" type="button" data-prev>
+                  <Icon name="arrow-left" size={15} />
+                  Voltar
+                </button>
+                <button class="btn btn--primary" type="button" data-next>
+                  <span data-next-label>Continuar</span>
+                  <Icon name="arrow-right" size={16} />
+                </button>
+              </div>
+            </section>
+
+            <!-- ETAPA 3 -->
+            <section class="quote-step" data-step="3" aria-labelledby="step-3-title">
+              <header class="quote-step__head">
+                <span class="folio">Etapa 03</span>
+                <h2 class="h2" id="step-3-title" tabindex="-1" data-step-title>O estilo</h2>
+                <p class="lead">As cores, o clima e os sabores que você imagina.</p>
+              </header>
+
+              <fieldset class="field" data-field="styles" aria-describedby="err-styles">
+                <legend class="field__label">
+                  Estilo visual <span class="req" aria-hidden="true">*</span>
+                </legend>
+                <p class="field__help">Escolha uma ou mais direções. Se preferir, marque “Ainda não sei”.</p>
+                <div class="choice-grid choice-grid--3">
+                  {
+                    stylePreferenceOptions.map((option) => (
+                      <label class="choice choice--check">
+                        <input type="checkbox" name="styles" value={option.id} data-style-check />
+                        <span class="choice__body">
+                          <span class="choice__title">{option.label}</span>
+                        </span>
+                      </label>
+                    ))
+                  }
+                </div>
+                <p class="field-error" id="err-styles" data-error-for="styles" hidden></p>
+              </fieldset>
+
+              <fieldset class="field" data-field="colors">
+                <legend class="field__label">Cores que você imagina <span class="optional">(opcional)</span></legend>
+                <div class="choice-grid choice-grid--4">
+                  {
+                    colorPreferenceOptions.map((option) => (
+                      <label class="choice choice--swatch">
+                        <input type="checkbox" name="colors" value={option.id} />
+                        <span class="swatch" style={`--swatch: ${option.swatch};`} aria-hidden="true"></span>
+                        <span class="choice__title">{option.label}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+
+              <fieldset class="field" data-field="flavors">
+                <legend class="field__label">Sabores de interesse <span class="optional">(opcional)</span></legend>
+                <p class="field__help">
+                  Os sabores abaixo foram divulgados no Festival de Fatias de 2026. São preferências, não um catálogo
+                  atual: a Thais confirma disponibilidade e outras opções.
+                </p>
+                <div class="choice-grid choice-grid--2">
+                  {
+                    flavorPreferenceOptions.map((option) => (
+                      <label class="choice choice--check">
+                        <input type="checkbox" name="flavors" value={option.id} />
+                        <span class="choice__body">
+                          <span class="choice__title">{option.label}</span>
+                          {option.historical && (
+                            <span class="choice__hint">Evento 2026 · disponibilidade a confirmar</span>
+                          )}
+                        </span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+
+              <div class="field" data-field="restrictions">
+                <label class="field__label" for="quote-restrictions">
+                  Restrições alimentares ou alergias <span class="optional">(opcional)</span>
+                </label>
+                <textarea
+                  class="input input--area"
+                  id="quote-restrictions"
+                  name="restrictions"
+                  rows="3"
+                  maxlength="500"
+                  placeholder="Ex.: alergia a castanhas; uma convidada não consome lactose."
+                  aria-describedby="quote-restrictions-help"
+                ></textarea>
+                <p class="field__help" id="quote-restrictions-help">
+                  <strong>Não é salvo no rascunho local</strong> e fica apenas na memória desta aba. A Thais dirá o que é
+                  possível; esta prévia não promete segurança alimentar.
+                </p>
+              </div>
+
+              <div class="quote-nav">
+                <button class="btn btn--outline" type="button" data-prev>
+                  <Icon name="arrow-left" size={15} />
+                  Voltar
+                </button>
+                <button class="btn btn--primary" type="button" data-next>
+                  <span data-next-label>Continuar</span>
+                  <Icon name="arrow-right" size={16} />
+                </button>
+              </div>
+            </section>
+
+            <!-- ETAPA 4 -->
+            <section class="quote-step" data-step="4" aria-labelledby="step-4-title">
+              <header class="quote-step__head">
+                <span class="folio">Etapa 04</span>
+                <h2 class="h2" id="step-4-title" tabindex="-1" data-step-title>As referências</h2>
+                <p class="lead">O que você salvou e o que mais gostaria de incluir.</p>
+              </header>
+
+              <fieldset class="field" data-field="savedRefs">
+                <legend class="field__label">Suas inspirações salvas</legend>
+                <p class="field__help">
+                  Elas entram no resumo do pedido. Remova ou acrescente direções aqui mesmo, sem sair da página.
+                </p>
+                <div class="quote-saved" data-quote-saved></div>
+                <p class="quote-saved__empty small text-muted" data-quote-saved-empty>
+                  Nenhuma inspiração salva ainda. <a href={toBase('/inspiracoes/')}>Explore o catálogo</a> quando quiser.
+                </p>
+
+                <p class="field__label field__label--sub">Adicionar do catálogo de inspirações</p>
+                <div class="quote-add" data-quote-add-grid></div>
+                <p class="quote-refs-feedback small" data-quote-refs-feedback role="status" aria-live="polite"></p>
+              </fieldset>
+
+              <div class="field" data-field="otherReferences">
+                <label class="field__label" for="quote-other-references">
+                  Outras referências <span class="optional">(opcional)</span>
+                </label>
+                <textarea
+                  class="input input--area"
+                  id="quote-other-references"
+                  name="otherReferences"
+                  rows="3"
+                  maxlength="600"
+                  placeholder="Ex.: tons de verde-sálvia com detalhes em dourado; flores parecidas com as do buquê; bolo inspirado em um vaso de porcelana."
+                  aria-describedby="quote-other-references-help"
+                ></textarea>
+                <p class="field__help" id="quote-other-references-help">
+                  Descreva com suas palavras. Links não são necessários nem enviados.
+                </p>
+              </div>
+
+              <fieldset class="field" data-field="extras">
+                <legend class="field__label">Também tenho interesse em <span class="optional">(opcional)</span></legend>
+                <div class="extras">
+                  {
+                    extraOptions.map((extra) => (
+                      <div class="extra" data-extra={extra.id}>
+                        <label class="check check--card">
+                          <input type="checkbox" name="extras" value={extra.id} data-extra-check={extra.id} />
+                          <span>
+                            <strong>{extra.label}</strong>
+                            <span class="small text-muted">{extra.description}</span>
+                          </span>
+                        </label>
+                        {extra.quantityLabel && (
+                          <div class="extra__qty" data-extra-qty={extra.id} hidden>
+                            <label class="field__sub-label" for={`extra-qty-${extra.id}`}>
+                              {extra.quantityLabel} <span class="req" aria-hidden="true">*</span>
+                            </label>
+                            <input
+                              class="input input--short"
+                              type="number"
+                              id={`extra-qty-${extra.id}`}
+                              name={`extraQty_${extra.id}`}
+                              min="1"
+                              max="100000"
+                              step="1"
+                              inputmode="numeric"
+                              placeholder={extra.quantityPlaceholder}
+                              disabled
+                              aria-describedby={`err-extra-${extra.id}`}
+                            />
+                            <p class="field-error" id={`err-extra-${extra.id}`} data-error-for={`extra-${extra.id}`} hidden></p>
+                          </div>
+                        )}
+                      </div>
+                    ))
+                  }
+                </div>
+              </fieldset>
+
+              <div class="quote-nav">
+                <button class="btn btn--outline" type="button" data-prev>
+                  <Icon name="arrow-left" size={15} />
+                  Voltar
+                </button>
+                <button class="btn btn--primary" type="button" data-next>
+                  <span data-next-label>Continuar</span>
+                  <Icon name="arrow-right" size={16} />
+                </button>
+              </div>
+            </section>
+
+            <!-- ETAPA 5 -->
+            <section class="quote-step" data-step="5" aria-labelledby="step-5-title">
+              <header class="quote-step__head">
+                <span class="folio">Etapa 05</span>
+                <h2 class="h2" id="step-5-title" tabindex="-1" data-step-title>O contato</h2>
+                <p class="lead">Só o necessário para a Thais saber com quem falar.</p>
+              </header>
+
+              <div class="field" data-field="name">
+                <label class="field__label" for="quote-name">
+                  Seu nome <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="input"
+                  type="text"
+                  id="quote-name"
+                  name="name"
+                  maxlength="120"
+                  autocomplete="name"
+                  placeholder="Como a Thais deve chamar você?"
+                  aria-describedby="err-name"
+                />
+                <p class="field-error" id="err-name" data-error-for="name" hidden></p>
+              </div>
+
+              <div class="field" data-field="contact">
+                <label class="field__label" for="quote-contact">
+                  WhatsApp com DDD ou e-mail <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="input"
+                  type="text"
+                  id="quote-contact"
+                  name="contact"
+                  maxlength="160"
+                  inputmode="email"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Ex.: (11) 99999-9999 ou nome@email.com"
+                  aria-describedby="quote-contact-help err-contact"
+                />
+                <p class="field__help" id="quote-contact-help">
+                  Aceitamos um número brasileiro com DDD (10 ou 11 dígitos) ou um e-mail válido. Este campo não é salvo
+                  no rascunho local.
+                </p>
+                <p class="field-error" id="err-contact" data-error-for="contact" hidden></p>
+              </div>
+
+              <div class="field" data-field="observations">
+                <label class="field__label" for="quote-observations">
+                  Observações <span class="optional">(opcional)</span>
+                </label>
+                <textarea
+                  class="input input--area"
+                  id="quote-observations"
+                  name="observations"
+                  rows="3"
+                  maxlength="800"
+                  placeholder="Algo importante que ainda não apareceu? Ex.: horário da cerimônia, se a festa é em casa, se outra pessoa ajuda a organizar."
+                  aria-describedby="quote-observations-help"
+                ></textarea>
+                <p class="field__help" id="quote-observations-help">
+                  Não é salvo no rascunho local e fica apenas na memória desta aba.
+                </p>
+              </div>
+
+              <div class="quote-nav">
+                <button class="btn btn--outline" type="button" data-prev>
+                  <Icon name="arrow-left" size={15} />
+                  Voltar
+                </button>
+                <button class="btn btn--primary" type="button" data-next>
+                  <span data-next-label>Revisar pedido</span>
+                  <Icon name="arrow-right" size={16} />
+                </button>
+              </div>
+            </section>
+
+            <!-- ETAPA 6 — REVISÃO -->
+            <section class="quote-step" data-step="6" aria-labelledby="step-6-title">
+              <header class="quote-step__head">
+                <span class="folio">Revisão</span>
+                <h2 class="h2" id="step-6-title" tabindex="-1" data-step-title>Seu pedido, pronto para revisar.</h2>
+                <p class="lead">
+                  Confira cada bloco, edite o que quiser e copie ou baixe o texto. A solicitação não foi enviada.
+                </p>
+              </header>
+
+              <div class="review" data-review-blocks></div>
+
+              <div class="quote-preview">
+                <div class="quote-preview__head">
+                  <h3 class="h3">Texto pronto para copiar</h3>
+                  <span class="badge badge--previa">Não enviada</span>
+                </div>
+                <pre class="quote-text" data-quote-output tabindex="0" aria-label="Texto da solicitação para copiar"></pre>
+              </div>
+
+              <div class="quote-actions">
+                <button class="btn btn--primary" type="button" data-copy-quote>
+                  <Icon name="copy" size={16} />
+                  <span data-copy-label>Copiar solicitação</span>
+                </button>
+                <button class="btn btn--outline" type="button" data-download-quote>
+                  <Icon name="download" size={16} />
+                  Baixar .txt
+                </button>
+                <button class="text-link quote-actions__reset" type="button" data-quote-reset>
+                  <Icon name="reset" size={14} />
+                  Recomeçar
+                </button>
+              </div>
+
+              <p class="quote-feedback small" data-quote-feedback role="status" aria-live="polite"></p>
+
+              <div class="notice quote-nosend" role="note">
+                <Icon name="sparkle" size={20} />
+                <div>
+                  <p class="notice__title">Esta solicitação ainda não foi enviada</p>
+                  <p class="small">
+                    Esta é uma prévia demonstrativa: não há botão de envio nem transmissão de dados. Ao copiar ou baixar,
+                    você leva o texto para revisar com calma e decidir quando e como falar com a Thais. Valores,
+                    disponibilidade e condições serão confirmados por ela.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIÁLOGO DE CONFIRMAÇÃO PARA RECOMEÇAR -->
+  <dialog class="mini-dialog" data-reset-dialog aria-labelledby="reset-title">
+    <div class="mini-dialog__panel">
+      <p class="folio">Recomeçar</p>
+      <h2 class="h3" id="reset-title">Apagar o rascunho deste pedido?</h2>
+      <p class="small text-muted">
+        Isso limpa as etapas 1 a 4 salvas neste navegador e os campos preenchidos agora. As inspirações salvas no
+        catálogo continuam guardadas. Não há como desfazer.
+      </p>
+      <div class="mini-dialog__actions">
+        <button class="btn btn--outline btn--sm" type="button" data-reset-cancel>Cancelar</button>
+        <button class="btn btn--primary btn--sm" type="button" data-confirm-reset>Apagar e recomeçar</button>
+      </div>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<script>
+  import '../scripts/quote';
+</script>

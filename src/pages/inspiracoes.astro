@@ -1,0 +1,289 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import MediaFrame from '../components/MediaFrame.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import Icon from '../components/Icon.astro';
+import FloralBranch from '../components/FloralBranch.astro';
+import {
+  confirmedServices,
+  inspirationCategories,
+  inspirationsWithMedia,
+} from '../data/inspirations';
+import { historicalFlavors, festivalReference } from '../data/flavors';
+import { toBase } from '../lib/paths';
+
+const categoryCounts = new Map<string, number>();
+inspirationsWithMedia.forEach((item) => {
+  categoryCounts.set(item.category, (categoryCounts.get(item.category) || 0) + 1);
+});
+const countFor = (id: string) => (id === 'todas' ? inspirationsWithMedia.length : categoryCounts.get(id) || 0);
+---
+
+<BaseLayout
+  title="Inspirações"
+  description="Catálogo de inspirações da prévia Thais Lacreta Cakes: serviços confirmados, oito direções visuais ilustrativas para salvar e levar ao orçamento, sabores históricos do Festival de Fatias 2026 e degustação."
+  ogImageAlt="Bolo rosé de dois andares com flores, imagem ilustrativa Pexels."
+>
+  <PageIntro
+    folio="Fólio 03 — Catálogo de inspirações"
+    title="Direções para"
+    accent="o seu bolo."
+    lead="Serviços que já são confirmados, direções visuais para você reconhecer o que gosta e um registro honesto do que ainda depende de conversa com a Thais. Salve o que combinar com você e leve para o pedido."
+    tone="ivory"
+  >
+    <div class="notice" data-reveal style="--reveal-delay: 160ms" role="note">
+      <Icon name="bookmark" size={20} />
+      <div>
+        <p class="notice__title">Um catálogo de direções, não de produtos cadastrados</p>
+        <p class="small">
+          As imagens são ilustrativas (Pexels) e ajudam a nomear estilo, clima e cores. Salvar uma inspiração não
+          reserva data nem confirma um modelo: a Thais desenha cada projeto sob medida.
+        </p>
+      </div>
+    </div>
+  </PageIntro>
+
+  <!-- SERVIÇOS CONFIRMADOS -->
+  <section class="section section--pearl services" id="servicos" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="eyebrow">O que já é confirmado</p>
+          <h2 class="h2" id="services-title">Serviços do atelier, <em>sem letras miúdas.</em></h2>
+        </div>
+        <p class="small text-muted">
+          Cada ficha indica o que a empresa já confirmou publicamente e o que ainda está em verificação. Os selos
+          “Confirmado” e “A confirmar” aparecem por extenso.
+        </p>
+      </div>
+
+      <div class="services__grid">
+        {
+          confirmedServices.map((service, index) => (
+            <article class:list={['service-card', { 'service-card--pending': service.status === 'a_confirmar' }]} data-reveal style={`--reveal-delay: ${(index % 3) * 80}ms`}>
+              <div class="service-card__top">
+                <span class="folio">{String(index + 1).padStart(2, '0')}</span>
+                <StatusBadge status={service.status} />
+              </div>
+              <h3 class="h3">{service.title}</h3>
+              <p class="small text-muted">{service.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- MINHAS INSPIRAÇÕES -->
+  <section class="saved-panel" data-saved-panel aria-labelledby="saved-panel-title" hidden>
+    <div class="container">
+      <div class="saved-panel__inner">
+        <div class="saved-panel__head">
+          <div>
+            <p class="eyebrow">Minhas inspirações</p>
+            <h2 class="h3" id="saved-panel-title">
+              <span data-saved-count>0</span> <span data-saved-panel-word>direção salva</span> neste navegador
+            </h2>
+          </div>
+          <button class="text-link" type="button" data-clear-inspirations>
+            <Icon name="reset" size={14} />
+            Limpar seleção
+          </button>
+        </div>
+        <ul class="saved-chips" data-saved-chips aria-label="Inspirações salvas"></ul>
+        <div class="saved-panel__foot">
+          <p class="small text-muted">As direções salvas entram automaticamente na etapa de referências do pedido.</p>
+          <a class="btn btn--primary" href={toBase('/orcamento/')}>
+            Usar no orçamento
+            <Icon name="arrow-right" size={15} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE DIREÇÕES -->
+  <section class="section section--ivory catalogue" id="catalogo" aria-labelledby="catalogue-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Oito direções</p>
+        <h2 class="h2" id="catalogue-title">Encontre o clima <em>da sua celebração.</em></h2>
+        <p class="lead">
+          Filtre por ocasião e salve as direções que conversam com você. Cada cartão aponta o serviço confirmado
+          relacionado.
+        </p>
+      </div>
+
+      <div class="catalogue__tabs" role="group" aria-label="Filtrar direções por ocasião" data-reveal>
+        {
+          inspirationCategories.map((category, index) => (
+            <button
+              class="chip chip--tab"
+              type="button"
+              data-insp-tab={category.id}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+            >
+              {category.label}
+              <span class="chip__count">{countFor(category.id)}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <p class="sr-only" data-insp-count aria-live="polite" aria-atomic="true">8 direções</p>
+
+      <div class="catalogue__grid">
+        {
+          inspirationsWithMedia.map((item, index) => (
+            <article
+              class="insp-card"
+              data-insp-card
+              data-category={item.category}
+              data-id={item.id}
+              data-reveal
+              style={`--reveal-delay: ${(index % 3) * 70}ms`}
+            >
+              <div class="insp-card__media">
+                <MediaFrame
+                  image={item.media.image}
+                  alt={item.media.alt}
+                  ratio={index % 3 === 1 ? '4 / 5' : '3 / 4'}
+                  position={item.media.position}
+                  sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+                  widths={[360, 480, 640, 800, 1000]}
+                />
+                <span class="insp-card__tag tag tag--illustrative">Ilustrativa · Pexels</span>
+              </div>
+              <div class="insp-card__body">
+                <div class="insp-card__top">
+                  <span class="folio">{String(index + 1).padStart(2, '0')}</span>
+                  <button
+                    class="save-btn"
+                    type="button"
+                    data-save-inspiration={item.id}
+                    data-save-title={item.title}
+                    aria-pressed="false"
+                  >
+                    <Icon name="bookmark" size={16} />
+                    <span data-save-label>Salvar</span>
+                  </button>
+                </div>
+                <h3 class="h3">{item.title}</h3>
+                <p class="small text-muted">{item.blurb}</p>
+                <p class="insp-card__service">
+                  <span class="eyebrow eyebrow--plain">Serviço relacionado</span>
+                  {item.service}
+                </p>
+                {item.caveat && (
+                  <p class="insp-card__caveat small">
+                    <StatusBadge status="a_confirmar" /> <span>{item.caveat}</span>
+                  </p>
+                )}
+                <div class="insp-card__tags">
+                  {item.tags.map((tag) => (
+                    <span class="tag">{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SABORES DO FESTIVAL -->
+  <section class="section section--pearl flavors" id="sabores" aria-labelledby="flavors-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Registro histórico · 2026</p>
+        <h2 class="h2" id="flavors-title">Sabores do <em>Festival de Fatias.</em></h2>
+        <p class="lead">
+          Estes são os sabores divulgados pela imprensa nas edições de 2026 do Festival de Fatias. Eles mostram o
+          repertório do atelier, mas <strong>não formam o catálogo atual</strong> de casamentos nem confirmam
+          disponibilidade hoje.
+        </p>
+      </div>
+
+      <div class="notice notice--warning" data-reveal role="note">
+        <Icon name="sparkle" size={20} />
+        <div>
+          <p class="notice__title">Como usar esta lista</p>
+          <p class="small">
+            Você pode marcar sabores de interesse no pedido como <em>preferência</em>. A Thais confirma quais sabores
+            estão disponíveis para o seu projeto, o tamanho e as condições. Nenhum sabor é prometido por aparecer aqui.
+          </p>
+        </div>
+      </div>
+
+      <ol class="flavor-grid">
+        {
+          historicalFlavors.map((flavor, index) => (
+            <li class="flavor-card" data-reveal style={`--reveal-delay: ${(index % 4) * 60}ms`}>
+              <div class="flavor-card__top">
+                <span class="folio">{String(index + 1).padStart(2, '0')}</span>
+                <span class="badge badge--previa">Evento 2026</span>
+              </div>
+              <h3 class="h3 flavor-card__name">{flavor.name}</h3>
+              <p class="small text-muted">{flavor.description}</p>
+              <a class="flavor-card__source small" href={flavor.sourceUrl} target="_blank" rel="noopener noreferrer">
+                Fonte: {flavor.sourceLabel}
+                <Icon name="external" size={13} />
+                <span class="sr-only"> (abre em nova aba)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="flavors__sources small text-muted" data-reveal>
+        <span>Fontes consultadas em 29/12/2026:</span>
+        <ul>
+          {
+            festivalReference.sources.map((source) => (
+              <li>
+                <a href={source.url} target="_blank" rel="noopener noreferrer">
+                  {source.label}
+                  <span class="sr-only"> (abre em nova aba)</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEGUSTAÇÃO + CTA -->
+  <section class="cta-band cta-band--tasting on-dark" aria-labelledby="tasting-title">
+    <FloralBranch class="cta-band__branch" />
+    <div class="container cta-band__inner" data-reveal>
+      <div class="cta-band__badge">
+        <StatusBadge status="a_confirmar" />
+      </div>
+      <p class="eyebrow eyebrow--plain">Degustação</p>
+      <h2 class="h2 cta-band__title" id="tasting-title">Quer sentir os sabores <em>antes de decidir?</em></h2>
+      <p class="lead cta-band__lead">
+        A degustação aparece nos destaques do Instagram do atelier. Formato, custo, horários e regras ainda não foram
+        verificados — por isso não prometemos nada aqui. Marque o interesse no pedido ou pergunte diretamente à Thais.
+      </p>
+      <div class="cta-band__actions">
+        <a class="btn btn--light" href={toBase('/orcamento/')}>
+          Montar meu pedido
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a class="btn btn--ghost-light" href={toBase('/guia/#degustacao')}>
+          Entender o que está a confirmar
+        </a>
+      </div>
+      <p class="fine-print cta-band__note">
+        Nada é enviado nesta prévia. Ao salvar suas direções, elas já aparecem no orçamento.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../scripts/inspirations';
+</script>

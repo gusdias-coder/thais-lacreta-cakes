@@ -1,0 +1,13 @@
+---
+import { statusLabels, type ContentStatus } from '../data/content';
+
+interface Props {
+  status: ContentStatus;
+  label?: string;
+  class?: string;
+}
+
+const { status, label, class: className = '' } = Astro.props;
+---
+
+<span class:list={['badge', `badge--${status}`, className]}>{label ?? statusLabels[status]}</span>

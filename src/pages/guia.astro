@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import Icon from '../components/Icon.astro';
+import FloralBranch from '../components/FloralBranch.astro';
+import { confirmedFacts, guideSteps, pendingFacts, prepareChecklist } from '../data/content';
+import { site } from '../data/site';
+import { toBase } from '../lib/paths';
+---
+
+<BaseLayout
+  title="Guia de contratação"
+  description="Guia de contratação da prévia Thais Lacreta Cakes: como funciona o orçamento personalizado, o que já está confirmado, o que só a Thais confirma e como preparar seu pedido."
+  ogImageAlt="Bolo de casamento branco de dois andares com pérolas, imagem ilustrativa Pexels."
+>
+  <PageIntro
+    folio="Fólio 05 — Guia de contratação"
+    title="O caminho até o bolo,"
+    accent="sem surpresas."
+    lead="O que já é confirmado, o que ainda depende da Thais e como preparar um pedido claro. Preferimos dizer “ainda não sabemos” a preencher a página com promessas."
+    tone="ivory"
+  >
+    <div class="guide-legend" data-reveal style="--reveal-delay: 160ms">
+      <span class="small text-muted">Legenda dos selos:</span>
+      <StatusBadge status="confirmado" />
+      <span class="small text-muted">informação confirmada pela empresa</span>
+      <StatusBadge status="a_confirmar" />
+      <span class="small text-muted">depende de confirmação da Thais</span>
+      <StatusBadge status="previa" />
+      <span class="small text-muted">como esta prévia funciona</span>
+    </div>
+  </PageIntro>
+
+  <!-- LINHA DO TEMPO -->
+  <section class="section section--pearl guide-timeline" aria-labelledby="timeline-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Passo a passo</p>
+        <h2 class="h2" id="timeline-title">Do primeiro contato <em>à mesa.</em></h2>
+      </div>
+
+      <ol class="timeline">
+        {
+          guideSteps.map((step, index) => (
+            <li
+              class="timeline__item"
+              id={step.number === '03' ? 'degustacao' : undefined}
+              data-reveal
+              style={`--reveal-delay: ${index * 70}ms`}
+            >
+              <div class="timeline__marker" aria-hidden="true">
+                <span>{step.number}</span>
+              </div>
+              <article class="timeline__card">
+                <div class="timeline__top">
+                  <span class="folio">Marco {step.number}</span>
+                  <StatusBadge status={step.status} />
+                </div>
+                <h3 class="h2 timeline__title">{step.title}</h3>
+                <p class="text-muted">{step.body}</p>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- CONFIRMADO x A CONFIRMAR -->
+  <section class="section section--ivory guide-compare" aria-labelledby="compare-title">
+    <div class="container">
+      <div class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="eyebrow">Transparência</p>
+          <h2 class="h2" id="compare-title">Confirmado <em>×</em> a confirmar.</h2>
+        </div>
+        <p class="small text-muted">
+          Esta separação vale para todo o site. Se um dado não está na coluna da esquerda, ele ainda não foi verificado
+          com a empresa.
+        </p>
+      </div>
+
+      <div class="compare">
+        <article class="compare__col compare__col--ok" data-reveal>
+          <div class="compare__head">
+            <StatusBadge status="confirmado" />
+            <h3 class="h3">O que já sabemos</h3>
+          </div>
+          <ul class="compare__list compare__list--ok">
+            {
+              confirmedFacts.map((fact) => (
+                <li>
+                  <Icon name="check" size={17} />
+                  <span>{fact}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+
+        <article class="compare__col compare__col--pending" data-reveal style="--reveal-delay: 100ms">
+          <div class="compare__head">
+            <StatusBadge status="a_confirmar" />
+            <h3 class="h3">O que só a Thais confirma</h3>
+          </div>
+          <ul class="compare__list compare__list--pending">
+            {
+              pendingFacts.map((fact) => (
+                <li>
+                  <span class="compare__dot" aria-hidden="true"></span>
+                  <span>{fact}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="fine-print">
+            Esses pontos não foram omitidos por descuido: estão registrados como pendências até que a empresa forneça a
+            informação oficial.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO PREPARAR -->
+  <section class="section section--pearl guide-prepare" aria-labelledby="prepare-title">
+    <div class="container guide-prepare__grid">
+      <div data-reveal>
+        <p class="eyebrow">Antes de montar o pedido</p>
+        <h2 class="h2" id="prepare-title">Seis coisas para ter <em>à mão.</em></h2>
+        <p class="lead">
+          Você não precisa de tudo pronto. Use esta lista como um rascunho mental — o formulário aceita “ainda não sei”
+          em várias etapas.
+        </p>
+        <ol class="numbered-list">
+          {
+            prepareChecklist.map((item, index) => (
+              <li>
+                <span class="numbered-list__num">{String(index + 1).padStart(2, '0')}</span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <aside class="guide-side" data-reveal style="--reveal-delay: 120ms" aria-label="Resumo do pedido">
+        <FloralBranch class="guide-side__branch" />
+        <p class="folio">Do lado da Thais</p>
+        <blockquote class="guide-side__quote">
+          “Cada projeto é único e o orçamento é personalizado.”
+          <footer class="small text-muted">— Confirmado pela Thais Lacreta Cakes em 29/12/2026</footer>
+        </blockquote>
+        <ul class="guide-side__list">
+          <li>
+            <Icon name="check" size={16} />
+            <span>Leva de 3 a 5 minutos para preencher.</span>
+          </li>
+          <li>
+            <Icon name="check" size={16} />
+            <span>O rascunho das etapas 1–4 fica só no seu navegador.</span>
+          </li>
+          <li>
+            <Icon name="check" size={16} />
+            <span>Contato e observações ficam apenas na memória da aba.</span>
+          </li>
+          <li>
+            <Icon name="check" size={16} />
+            <span>Nada é enviado: você copia ou baixa o texto ao final.</span>
+          </li>
+        </ul>
+        <div class="guide-side__actions">
+          <a class="btn btn--primary btn--block" href={toBase('/orcamento/')}>
+            Montar meu pedido
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a class="text-link" href={toBase('/perguntas-frequentes/')}>
+            Ver dúvidas frequentes
+            <Icon name="arrow-right" size={14} />
+          </a>
+        </div>
+        <p class="fine-print">
+          Dúvida pontual? O número público verificado do atelier está na página <a class="inline-link" href={toBase('/atelier/')}>Atelier</a>.
+          O envio pelo site será ativado apenas na versão oficial.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band on-dark" aria-labelledby="guide-cta-title">
+    <FloralBranch class="cta-band__branch" />
+    <div class="container cta-band__inner" data-reveal>
+      <p class="eyebrow eyebrow--plain">Sem compromisso</p>
+      <h2 class="h2 cta-band__title" id="guide-cta-title">Organize o pedido. <em>A conversa vem depois.</em></h2>
+      <p class="lead cta-band__lead">
+        Você monta, revisa e copia. Só compartilha o texto com a Thais quando fizer sentido para você.
+      </p>
+      <div class="cta-band__actions">
+        <a class="btn btn--light" href={toBase('/orcamento/')}>
+          Montar meu pedido
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a class="btn btn--ghost-light" href={toBase('/inspiracoes/')}>
+          Explorar inspirações
+        </a>
+      </div>
+      <p class="fine-print cta-band__note">Prévia demonstrativa · {site.city} · {site.region}</p>
+    </div>
+  </section>
+</BaseLayout>

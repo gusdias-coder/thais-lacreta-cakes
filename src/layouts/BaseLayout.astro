@@ -1,0 +1,109 @@
+---
+import '@fontsource-variable/cormorant-garamond/index.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource-variable/manrope/index.css';
+import '../styles/global.css';
+import '../styles/pages.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Veil from '../components/Veil.astro';
+import { toBase } from '../lib/paths';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImageAlt?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  ogImageAlt = 'Bolo de casamento branco de três andares com pérolas e flores, imagem ilustrativa Pexels.',
+  noindex = true,
+} = Astro.props;
+
+const fullTitle = title.includes('Thais Lacreta') ? title : `${title} — Thais Lacreta Cakes · Prévia`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(toBase('/og-preview.jpg'), Astro.site);
+const robots = noindex ? 'noindex, nofollow, noarchive' : 'index, follow';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#44352E" />
+    <meta name="color-scheme" content="light" />
+    <meta name="author" content="Prévia demonstrativa — Site.on" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={toBase('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={toBase('/favicon.svg')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Thais Lacreta Cakes — Prévia demonstrativa" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          if (sessionStorage.getItem('tlc.preview.veilSeen')) {
+            d.classList.add('veil-done');
+          } else {
+            sessionStorage.setItem('tlc.preview.veilSeen', '1');
+          }
+        } catch (e) {
+          /* sem sessionStorage: o véu aparece uma vez e some sozinho */
+        }
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <div class="demo-bar" role="note" aria-label="Aviso de prévia demonstrativa">
+      <div class="container demo-bar__inner">
+        <span class="demo-bar__dot" aria-hidden="true"></span>
+        <span>
+          <strong>Prévia demonstrativa</strong> · não oficial · imagens ilustrativas (Pexels) · nenhum pedido é enviado
+        </span>
+      </div>
+    </div>
+
+    <Veil />
+
+    <Header currentPath={Astro.url.pathname} />
+
+    <main id="conteudo" class="site-main" tabindex="-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+    <div class="sr-only" data-live-region aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+      import '../scripts/global';
+    </script>
+  </body>
+</html>

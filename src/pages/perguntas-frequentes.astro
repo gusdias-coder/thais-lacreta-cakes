@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import Icon from '../components/Icon.astro';
+import FloralBranch from '../components/FloralBranch.astro';
+import { faqGroups } from '../data/content';
+import { toBase } from '../lib/paths';
+---
+
+<BaseLayout
+  title="Perguntas frequentes"
+  description="Perguntas frequentes sobre a Thais Lacreta Cakes: orçamento personalizado, agenda, tamanhos, sabores, degustação, entrega, valores, restrições alimentares e esta prévia demonstrativa."
+  ogImageAlt="Bolo branco de três andares com flores, imagem ilustrativa Pexels."
+>
+  <PageIntro
+    folio="Fólio 06 — Perguntas frequentes"
+    title="Dúvidas,"
+    accent="respondidas com honestidade."
+    lead="Sete temas, respostas curtas e um selo em cada uma: o que já foi confirmado, o que ainda depende da Thais e o que é apenas o funcionamento desta prévia."
+    tone="ivory"
+  >
+    <div class="faq-legend" data-reveal style="--reveal-delay: 160ms">
+      <StatusBadge status="confirmado" />
+      <StatusBadge status="a_confirmar" />
+      <StatusBadge status="misto" />
+      <StatusBadge status="previa" />
+    </div>
+  </PageIntro>
+
+  <section class="section section--pearl faq" aria-label="Perguntas frequentes por tema">
+    <div class="container faq__layout">
+      <nav class="faq-index" aria-label="Temas das perguntas" data-reveal>
+        <p class="folio">Temas</p>
+        <ol class="faq-index__list">
+          {
+            faqGroups.map((group, index) => (
+              <li>
+                <a href={`#${group.id}`}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  {group.title}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="faq-index__help">
+          <p class="small text-muted">Não encontrou o que procurava?</p>
+          <a class="text-link" href={toBase('/guia/')}>
+            Ler o guia completo
+            <Icon name="arrow-right" size={14} />
+          </a>
+        </div>
+      </nav>
+
+      <div class="faq__groups">
+        {
+          faqGroups.map((group, groupIndex) => (
+            <section class="faq-group" id={group.id} aria-labelledby={`${group.id}-title`} data-reveal>
+              <header class="faq-group__head">
+                <span class="folio">{String(groupIndex + 1).padStart(2, '0')}</span>
+                <h2 class="h2" id={`${group.id}-title`}>{group.title}</h2>
+              </header>
+
+              <div class="faq-group__items">
+                {group.items.map((item, itemIndex) => (
+                  <details class="faq-item" open={groupIndex === 0 && itemIndex === 0}>
+                    <summary>
+                      <span class="faq-item__q">{item.question}</span>
+                      <span class="faq-item__icon" aria-hidden="true">
+                        <Icon name="plus" size={18} />
+                      </span>
+                    </summary>
+                    <div class="faq-item__answer">
+                      <StatusBadge status={item.status} />
+                      <p>{item.answer}</p>
+                      {item.related && (
+                        <a class="text-link" href={item.related.href.startsWith('#') ? item.related.href : toBase(item.related.href)}>
+                          {item.related.label}
+                          <Icon name="arrow-right" size={14} />
+                        </a>
+                      )}
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band on-dark" aria-labelledby="faq-cta-title">
+    <FloralBranch class="cta-band__branch" />
+    <div class="container cta-band__inner" data-reveal>
+      <p class="eyebrow eyebrow--plain">Ainda com dúvida?</p>
+      <h2 class="h2 cta-band__title" id="faq-cta-title">Coloque a dúvida <em>no seu pedido.</em></h2>
+      <p class="lead cta-band__lead">
+        O campo de observações existe para isso. A Thais lê o resumo e responde com calma — e nada é enviado por esta
+        prévia.
+      </p>
+      <div class="cta-band__actions">
+        <a class="btn btn--light" href={toBase('/orcamento/')}>
+          Montar meu pedido
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a class="btn btn--ghost-light" href={toBase('/guia/')}>
+          Ver o guia de contratação
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FloralBranch from '../components/FloralBranch.astro';
+import Icon from '../components/Icon.astro';
+import { toBase } from '../lib/paths';
+---
+
+<BaseLayout
+  title="Página não encontrada"
+  description="A página procurada não existe nesta prévia demonstrativa da Thais Lacreta Cakes. Volte ao início, explore as inspirações ou monte seu pedido de orçamento."
+>
+  <section class="section section--ivory not-found" aria-labelledby="not-found-title">
+    <FloralBranch class="not-found__branch" />
+    <div class="container not-found__inner" data-reveal>
+      <p class="folio">Erro 404 · Fólio em branco</p>
+      <p class="not-found__code" aria-hidden="true">404</p>
+      <h1 class="display not-found__title" id="not-found-title">Esta página saiu <em>do caderno.</em></h1>
+      <p class="lead not-found__lead">
+        O endereço que você abriu não existe nesta prévia — ou foi movido. Nada de errado com o seu navegador: escolha
+        um caminho abaixo para continuar.
+      </p>
+      <div class="not-found__actions">
+        <a class="btn btn--primary" href={toBase('/')}>
+          Voltar ao início
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a class="btn btn--outline" href={toBase('/inspiracoes/')}>
+          Ver inspirações
+        </a>
+        <a class="btn btn--outline" href={toBase('/orcamento/')}>
+          Montar meu pedido
+        </a>
+      </div>
+      <p class="small text-muted not-found__note">
+        Prévia demonstrativa e privada da Thais Lacreta Cakes — nenhum pedido é enviado.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

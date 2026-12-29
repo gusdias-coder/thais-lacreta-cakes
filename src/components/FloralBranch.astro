@@ -1,0 +1,51 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+  class:list={['floral', className]}
+  viewBox="0 0 320 460"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  <!-- ramo principal -->
+  <path d="M52 448 C 100 372 136 296 172 204 C 194 148 214 100 250 56" />
+  <path d="M132 292 C 122 262 126 232 142 206" opacity=".55" />
+  <!-- folhas -->
+  <path d="M128 300 C 96 292 72 268 66 238 C 98 244 120 266 128 300 Z" />
+  <path d="M128 300 C 142 272 168 254 198 252 C 184 280 158 296 128 300 Z" />
+  <path d="M166 222 C 138 206 122 180 122 150 C 150 164 166 190 166 222 Z" />
+  <path d="M166 222 C 186 198 214 188 242 192 C 224 214 198 224 166 222 Z" />
+  <path d="M202 132 C 184 118 174 96 178 70 C 200 84 208 106 202 132 Z" opacity=".8" />
+  <path d="M202 132 C 218 114 240 108 260 112 C 246 130 224 138 202 132 Z" opacity=".8" />
+  <!-- flor principal -->
+  <g transform="translate(250 56)">
+    <path d="M0 0 C -6 -24 -16 -42 0 -56 C 16 -42 6 -24 0 0 Z" transform="rotate(0)" />
+    <path d="M0 0 C -6 -24 -16 -42 0 -56 C 16 -42 6 -24 0 0 Z" transform="rotate(72)" />
+    <path d="M0 0 C -6 -24 -16 -42 0 -56 C 16 -42 6 -24 0 0 Z" transform="rotate(144)" />
+    <path d="M0 0 C -6 -24 -16 -42 0 -56 C 16 -42 6 -24 0 0 Z" transform="rotate(216)" />
+    <path d="M0 0 C -6 -24 -16 -42 0 -56 C 16 -42 6 -24 0 0 Z" transform="rotate(288)" />
+    <g transform="scale(.58) rotate(36)">
+      <path d="M0 0 C -6 -24 -16 -42 0 -56 C 16 -42 6 -24 0 0 Z" transform="rotate(0)" opacity=".75" />
+      <path d="M0 0 C -6 -24 -16 -42 0 -56 C 16 -42 6 -24 0 0 Z" transform="rotate(72)" opacity=".75" />
+      <path d="M0 0 C -6 -24 -16 -42 0 -56 C 16 -42 6 -24 0 0 Z" transform="rotate(144)" opacity=".75" />
+      <path d="M0 0 C -6 -24 -16 -42 0 -56 C 16 -42 6 -24 0 0 Z" transform="rotate(216)" opacity=".75" />
+      <path d="M0 0 C -6 -24 -16 -42 0 -56 C 16 -42 6 -24 0 0 Z" transform="rotate(288)" opacity=".75" />
+    </g>
+    <circle cx="0" cy="0" r="4.5" />
+    <circle cx="0" cy="0" r="9" opacity=".45" />
+  </g>
+  <!-- botões e pequenos ramos -->
+  <path d="M118 318 C 92 326 68 344 54 372 C 82 364 106 344 118 318 Z" opacity=".7" />
+  <circle cx="70" cy="404" r="5" />
+  <path d="M70 409 C 64 420 62 432 64 444" opacity=".7" />
+</svg>
