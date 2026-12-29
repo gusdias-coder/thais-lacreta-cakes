@@ -2,3 +2,7 @@
 Projeto de demonstração não oficial, sem envio real de pedidos. Imagens ilustrativas de banco Pexels, não representam trabalhos do atelier.
 Para executar: npm ci; npm run dev.
 GitHub Pages: build estático em docs/; BASE_PATH=/thais-lacreta-cakes/ e SITE_URL=https://gusdias-coder.github.io.
+
+### 29/12/2026 19:04 — Evolução 2 · Interface e navegação
+Atualizados hero, estilos, trilho, portfólio e catálogo em src. Dez fotos têm IDs consistentes, com migração de favorito antigo. Astro check aprovado. Validação visual e de gestos na matriz final. Próximo passo, revisão do formulário.
+

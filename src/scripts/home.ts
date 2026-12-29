@@ -1,63 +1,7 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import type { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const desktopQuery = window.matchMedia('(min-width: 1024px)');
-
-/* ------------------------------------------------------------------ */
-/* Hero: entrada suave + parallax leve                                 */
-/* ------------------------------------------------------------------ */
-
-function initHero(): void {
-  if (reducedMotion.matches) return;
-
-  const copy = document.querySelector<HTMLElement>('[data-hero-copy]');
-  if (copy) {
-    const children = Array.from(copy.children) as HTMLElement[];
-    gsap.fromTo(
-      children,
-      { y: 20, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.9,
-        stagger: 0.085,
-        ease: 'power3.out',
-        delay: 0.28,
-        clearProps: 'transform,opacity',
-      },
-    );
-  }
-
-  const figure = document.querySelector<HTMLElement>('[data-hero-figure]');
-  const img = figure?.querySelector('img');
-  if (figure && img) {
-    gsap.fromTo(img, { scale: 1.06 }, { scale: 1, duration: 1.9, ease: 'power2.out', delay: 0.1 });
-    if (desktopQuery.matches) {
-      gsap.to(img, {
-        yPercent: 6,
-        ease: 'none',
-        scrollTrigger: { trigger: figure, start: 'top top', end: 'bottom top', scrub: true },
-      });
-    }
-  }
-
-  const branch = document.querySelector<HTMLElement>('.hero__branch');
-  if (branch && desktopQuery.matches) {
-    gsap.to(branch, {
-      yPercent: 10,
-      rotate: 2,
-      ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-    });
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* “Em três gestos”: ativa a textura conforme o bloco entra em foco    */
-/* ------------------------------------------------------------------ */
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const desktopQuery = matchMedia('(min-width: 1024px) and (min-height: 750px) and (pointer: fine)');
 
 function initGestures(): void {
   const steps = Array.from(document.querySelectorAll<HTMLElement>('[data-gesture-step]'));
@@ -70,7 +14,7 @@ function initGestures(): void {
   };
   setActive(0);
 
-  if (!('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window) || reducedMotion.matches) return;
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -103,10 +47,9 @@ function initHorizon(): void {
   const slides = Array.from(track.querySelectorAll<HTMLElement>('[data-horizon-slide]'));
 
   let trigger: ScrollTrigger | null = null;
-  let lastWidth = window.innerWidth;
-  let wasPinned = false;
+  let context: gsap.Context | undefined;
+  let generation = 0;
 
-  const canPin = () => desktopQuery.matches && !reducedMotion.matches;
   const maxScroll = () => Math.max(0, Math.round(track.scrollWidth - track.clientWidth));
   const headerHeight = () => header?.offsetHeight || 72;
 
@@ -116,10 +59,7 @@ function initHorizon(): void {
     if (fill) fill.style.transform = `scaleX(${Math.max(0.05, progress)})`;
 
     if (counter && slides.length > 0) {
-      const first = slides[0];
-      const gap = parseFloat(getComputedStyle(track).columnGap || '0') || 0;
-      const step = first.getBoundingClientRect().width + gap;
-      const index = Math.min(slides.length, Math.max(1, Math.round(track.scrollLeft / step) + 1));
+      const index = 1 + Math.round(progress * (slides.length - 1));
       counter.textContent = `${String(index).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
     }
 
@@ -127,68 +67,60 @@ function initHorizon(): void {
     if (next) next.setAttribute('aria-disabled', track.scrollLeft >= max - 2 ? 'true' : 'false');
   };
 
-  const teardown = () => {
+  const build = async () => {
+    const revision = ++generation;
+    context?.revert();
     trigger?.kill();
     trigger = null;
     section.style.height = '';
     section.classList.remove('is-pinned');
     pin.style.removeProperty('--pin-offset');
-  };
-
-  const build = () => {
-    teardown();
-    if (!canPin()) {
-      updateUI();
-      return;
-    }
-    const max = maxScroll();
-    if (max <= 0) {
-      updateUI();
-      return;
-    }
-    const h = headerHeight();
-    pin.style.setProperty('--pin-offset', `${h}px`);
-    const pinHeight = pin.offsetHeight;
-    // altura total = painel fixo + distância horizontal percorrida
-    section.style.height = `${pinHeight + max}px`;
-    section.classList.add('is-pinned');
-
-    trigger = ScrollTrigger.create({
-      trigger: section,
-      start: () => `top ${headerHeight()}px`,
-      end: () => `+=${maxScroll()}`,
-      invalidateOnRefresh: true,
-      onUpdate: (self) => {
-        track.scrollLeft = self.progress * maxScroll();
-        updateUI();
-      },
-      onRefresh: (self) => {
-        track.scrollLeft = self.progress * maxScroll();
-        updateUI();
-      },
-    });
-    ScrollTrigger.refresh();
     updateUI();
-  };
+    if (!desktopQuery.matches || reducedMotion.matches) return;
 
-  const step = () => {
-    const first = slides[0];
-    const gap = parseFloat(getComputedStyle(track).columnGap || '0') || 0;
-    return (first?.getBoundingClientRect().width || 320) + gap;
+    const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+      import('gsap'), import('gsap/ScrollTrigger'), document.fonts.ready
+    ]);
+    if (generation !== revision) return;
+    gsap.registerPlugin(ScrollTrigger);
+    context = gsap.context(() => {
+      gsap.to('.hero__branch', {
+        yPercent: 8, rotation: 2, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+      });
+      gsap.fromTo('[data-hero-figure] img', { scale: 1.035, yPercent: -1.5 }, {
+        yPercent: 1.5, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+      });
+    });
+    section.classList.add('is-pinned');
+    pin.style.setProperty('--pin-offset', headerHeight() + 'px');
+    const distance = maxScroll();
+    if (!distance || track.scrollHeight > track.clientHeight + 2) {
+      section.classList.remove('is-pinned');
+      return;
+    }
+    section.style.height = pin.offsetHeight + distance + 'px';
+    const sync = (self: ScrollTrigger) => {
+      track.scrollLeft = self.progress * distance;
+      updateUI();
+    };
+    trigger = ScrollTrigger.create({
+      trigger: section, start: () => 'top ' + headerHeight() + 'px',
+      end: '+=' + distance, onUpdate: sync, onRefresh: sync,
+    });
+    updateUI();
   };
 
   const go = (direction: 1 | -1) => {
     const max = maxScroll();
-    if (max <= 0) return;
-    const targetLeft = Math.min(max, Math.max(0, Math.round(track.scrollLeft + direction * step())));
-    const behavior: ScrollBehavior = reducedMotion.matches ? 'auto' : 'smooth';
-
-    if (section.classList.contains('is-pinned')) {
-      const startY = section.offsetTop - headerHeight();
-      window.scrollTo({ top: startY + targetLeft, behavior });
-    } else {
-      track.scrollBy({ left: direction * step(), behavior });
-    }
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const step = trigger ? max / (slides.length - 1) : slides[0].offsetWidth + gap;
+    const left = Math.min(max, Math.max(0, track.scrollLeft + direction * step));
+    if (Math.abs(left - track.scrollLeft) < 2) return;
+    const behavior = reducedMotion.matches ? 'instant' : 'smooth';
+    if (trigger) window.scrollTo({ top: trigger.start + left, behavior });
+    else track.scrollTo({ left, behavior });
   };
 
   prev?.addEventListener('click', () => go(-1));
@@ -197,41 +129,15 @@ function initHorizon(): void {
 
   track.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-    // Deixa a rolagem nativa do trilho acontecer; apenas atualiza o indicador depois.
-    window.setTimeout(updateUI, 120);
+    event.preventDefault();
+    go(event.key === 'ArrowRight' ? 1 : -1);
   });
 
-  // Primeiro cálculo após fontes/imagens e em cada mudança relevante de layout.
-  build();
-  wasPinned = section.classList.contains('is-pinned');
-  if (document.fonts?.ready) {
-    document.fonts.ready.then(() => {
-      if (section.classList.contains('is-pinned')) ScrollTrigger.refresh();
-      updateUI();
-    });
-  }
-  window.addEventListener('load', () => {
-    if (section.classList.contains('is-pinned')) ScrollTrigger.refresh();
-    updateUI();
-  });
-
-  let resizeTimer: number | undefined;
+  void build();
+  let resizeTimer: number;
   window.addEventListener('resize', () => {
     window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => {
-      const widthChanged = Math.abs(window.innerWidth - lastWidth) > 24;
-      const nowPinned = canPin();
-      if ((nowPinned || wasPinned) && widthChanged) {
-        build();
-      } else if (wasPinned && !nowPinned) {
-        teardown();
-        updateUI();
-      } else {
-        updateUI();
-      }
-      wasPinned = section.classList.contains('is-pinned');
-      lastWidth = window.innerWidth;
-    }, 180);
+    resizeTimer = window.setTimeout(build, 150);
   });
 
   desktopQuery.addEventListener('change', () => build());
@@ -239,7 +145,6 @@ function initHorizon(): void {
 }
 
 function init(): void {
-  initHero();
   initGestures();
   initHorizon();
 }

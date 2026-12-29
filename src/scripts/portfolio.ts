@@ -1,4 +1,4 @@
-import { INSPIRATIONS_EVENT } from '../lib/inspirations-store';
+import { INSPIRATIONS_EVENT, getSavedInspirations } from '../lib/inspirations-store';
 import { occasionLabels, portfolioItems, styleLabels } from '../data/portfolio';
 
 type FilterGroup = 'occasion' | 'style';
@@ -16,11 +16,13 @@ function setupFilters(): void {
   const grid = root.querySelector<HTMLElement>('.portfolio__grid');
   if (!grid) return;
 
+  const saved = root.querySelector<HTMLButtonElement>('[data-only-saved]');
+  let onlySaved = false;
   const matches = (card: HTMLElement): boolean => {
     const occasionOk = state.occasion === 'todos' || card.dataset.occasion === state.occasion;
     const styles = (card.dataset.styles || '').split(' ').filter(Boolean);
     const styleOk = state.style === 'todos' || styles.includes(state.style);
-    return occasionOk && styleOk;
+    return occasionOk && styleOk && (!onlySaved || getSavedInspirations().includes(card.dataset.id || ''));
   };
 
   const apply = (announce = true): void => {
@@ -31,7 +33,8 @@ function setupFilters(): void {
       if (show) visible += 1;
     });
 
-    const isFiltered = state.occasion !== 'todos' || state.style !== 'todos';
+    saved?.setAttribute('aria-pressed', String(onlySaved));
+    const isFiltered = onlySaved || state.occasion !== 'todos' || state.style !== 'todos';
     if (countEl) {
       countEl.textContent = `${visible} ${visible === 1 ? 'referência' : 'referências'}`;
     }
@@ -51,6 +54,7 @@ function setupFilters(): void {
   };
 
   const reset = (): void => {
+    onlySaved = false;
     state.occasion = 'todos';
     state.style = 'todos';
     apply();
@@ -73,6 +77,8 @@ function setupFilters(): void {
     }
   });
 
+  saved?.addEventListener('click', () => { onlySaved = !onlySaved; apply(); });
+  window.addEventListener(INSPIRATIONS_EVENT, () => { if (onlySaved) apply(); });
   apply(false);
 }
 
@@ -100,7 +106,21 @@ function setupLightbox(): void {
   const visibleCards = (): HTMLElement[] =>
     Array.from(root.querySelectorAll<HTMLElement>('[data-work]:not([hidden])'));
 
+  const zoom = dialog.querySelector<HTMLButtonElement>('[data-zoom]');
+  const setZoom = (active: boolean) => {
+    frame?.classList.toggle('is-zoomed', active);
+    zoom?.setAttribute('aria-pressed', String(active));
+    if (zoom) zoom.textContent = active ? 'Reduzir' : 'Ampliar';
+    if (frame) {
+      frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2;
+      frame.scrollTop = (frame.scrollHeight - frame.clientHeight) / 2;
+    }
+  };
+  zoom?.addEventListener('click', () => setZoom(!frame?.classList.contains('is-zoomed')));
+
   const render = (): void => {
+    setZoom(false);
+    dialog.querySelector('.lightbox__body')?.scrollTo(0, 0);
     if (visibleIndexes.length === 0) return;
     currentPos = Math.max(0, Math.min(visibleIndexes.length - 1, currentPos));
     const itemIndex = visibleIndexes[currentPos];
@@ -113,6 +133,7 @@ function setupLightbox(): void {
     if (originalPicture) {
       frame.innerHTML = '';
       const clone = originalPicture.cloneNode(true) as HTMLPictureElement;
+      clone.querySelectorAll('source, img').forEach(el => el.setAttribute('sizes', '(min-width: 900px) 1080px, 170vw'));
       const img = clone.querySelector('img');
       if (img) {
         img.setAttribute('loading', 'eager');
@@ -182,6 +203,17 @@ function setupLightbox(): void {
     if (openBtn) open(openBtn);
   });
 
+  let start: Touch | undefined;
+  frame?.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 && !frame.classList.contains('is-zoomed') ? e.touches[0] : undefined;
+  }, { passive: true });
+  frame?.addEventListener('touchend', e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    start = undefined;
+    if (Math.abs(dx) > Math.max(48, 2 * Math.abs(dy))) step(dx < 0 ? 1 : -1);
+  });
   closeBtn?.addEventListener('click', close);
   prevBtn?.addEventListener('click', () => step(-1));
   nextBtn?.addEventListener('click', () => step(1));
@@ -203,7 +235,8 @@ function setupLightbox(): void {
 
   dialog.addEventListener('close', () => {
     document.documentElement.classList.remove('modal-open');
-    if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
+    if (lastTrigger?.getClientRects().length) lastTrigger.focus();
+    else root.querySelector<HTMLButtonElement>('[data-only-saved]')?.focus();
   });
 
   // Se os filtros mudarem com o diálogo fechado, nada precisa ser feito;

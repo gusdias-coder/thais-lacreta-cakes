@@ -86,14 +86,13 @@ const gestures = [
     <FloralBranch class="hero__branch" />
     <div class="container hero__grid">
       <div class="hero__copy" data-hero-copy>
-        <p class="eyebrow">Atelier de bolos autorais · São Paulo</p>
+        <p class="eyebrow">Bolos autorais · São Paulo</p>
         <h1 class="display hero__title" id="hero-title">
           O centro da mesa.
           <em>O centro da memória.</em>
         </h1>
         <p class="lead hero__lead">
-          Bolos autorais para casamentos e celebrações, desenhados sob medida pela Thais Lacreta — do clássico ao
-          contemporâneo, com flores de açúcar, pérolas e camadas que contam a sua história.
+          Para casamentos e festas, Thais Lacreta desenha bolos sob medida, com flores de açúcar feitas à mão.
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href={toBase('/orcamento/')}>
@@ -106,7 +105,7 @@ const gestures = [
           </a>
         </div>
         <p class="hero__note">
-          Orçamento personalizado, confirmado pela Thais · {site.city} · {site.region}
+          Orçamento personalizado · {site.region}
         </p>
       </div>
 
@@ -122,13 +121,9 @@ const gestures = [
             loading="eager"
             priority
           />
-          <span class="hero__stamp" aria-hidden="true">
-            <span>Prévia</span>
-            <span>2026</span>
-          </span>
+          <span class="hero__credit">Ilustrativa · Pexels</span>
         </div>
         <p class="hero__caption">
-          <span class="tag tag--illustrative">Imagem ilustrativa · Pexels</span>
           <span>Bolo de referência — não é um trabalho da Thais Lacreta Cakes.</span>
         </p>
       </div>
@@ -182,12 +177,11 @@ const gestures = [
       <div class="container horizon__head">
         <div class="horizon__head-copy" data-reveal>
           <p class="eyebrow">Caderno de referências</p>
-          <h2 class="h2" id="horizon-title">Cinco direções para <em>começar a imaginar.</em></h2>
+          <h2 class="h2" id="horizon-title">Cinco ideias para <em>a sua mesa.</em></h2>
         </div>
         <div class="horizon__head-side" data-reveal style="--reveal-delay: 100ms">
           <p class="small text-muted">
-            Um recorte editorial do nosso acervo ilustrativo. Salve o que gostar no portfólio e leve as referências
-            para o pedido.
+            Explore as fotos e guarde suas preferidas para o orçamento.
           </p>
           <a class="text-link" href={toBase('/portfolio/')}>
             Abrir portfólio completo
@@ -216,6 +210,7 @@ const gestures = [
                   sizes="(min-width: 1024px) 34vw, 78vw"
                   widths={[420, 560, 720, 900]}
                 />
+                <button type="button" class="horizon-save" data-save-inspiration={slide.id} data-save-title={slide.title} aria-pressed="false"><Icon name="bookmark" size={16} /><span data-save-label>Salvar</span></button>
                 <span class="horizon-slide__folio">{String(index + 1).padStart(2, '0')}</span>
               </div>
               <div class="horizon-slide__meta">

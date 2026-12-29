@@ -31,11 +31,29 @@ export interface Inspiration {
 }
 
 /**
- * Oito direções visuais para inspirar o pedido. Todas usam fotos Pexels
+ * Dez direções visuais para inspirar o pedido. Todas usam fotos Pexels
  * ilustrativas e se conectam a serviços confirmados no catálogo da empresa
  * (dados_empresa/02_catalogo_produtos.csv). Não são produtos cadastrados.
  */
 export const inspirations: Inspiration[] = [
+  {
+    id: 'classico-tres-andares',
+    title: 'Clássico de três andares',
+    category: 'casamento',
+    service: 'Bolos de casamento personalizados',
+    blurb: 'Flores brancas em relevo entre os andares e pequenas pérolas em volta de cada camada.',
+    tags: ['Clássico', 'Floral'],
+    portfolioId: 'classico-tres-andares',
+  },
+  {
+    id: 'fatia-em-camadas',
+    title: 'Fatia em camadas',
+    category: 'fatias',
+    service: 'Fatias personalizadas para convidados',
+    blurb: 'Uma ideia para o corte do bolo, com contraste de cores entre massa e recheio.',
+    tags: ['Fatias'],
+    portfolioId: 'fatia-em-camadas',
+  },
   {
     id: 'classico-flores-brancas',
     title: 'Clássico com flores brancas',
@@ -82,7 +100,7 @@ export const inspirations: Inspiration[] = [
     portfolioId: 'dezessete-em-rose',
   },
   {
-    id: 'flores-de-acucar-close',
+    id: 'flores-de-acucar',
     title: 'Flores de açúcar em close',
     category: 'celebracoes',
     service: 'Bolos de aniversários, 15 anos, batizados e eventos',

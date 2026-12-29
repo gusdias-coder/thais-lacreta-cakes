@@ -1,15 +1,29 @@
 import { INSPIRATIONS_KEY, readJson, writeJson } from './storage';
 
 export const INSPIRATIONS_EVENT = 'tlc:inspirations-change';
-export const MAX_INSPIRATIONS = 8;
+export const MAX_INSPIRATIONS = 10;
 
 let memoryFallback: string[] | null = null;
+
+function invalidate() {
+  memoryFallback = null;
+  window.dispatchEvent(new CustomEvent(INSPIRATIONS_EVENT));
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', event => {
+    if (event.key === INSPIRATIONS_KEY || event.key === null) invalidate();
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) invalidate();
+  });
+}
 
 export function getSavedInspirations(): string[] {
   if (memoryFallback) return [...memoryFallback];
   const stored = readJson<unknown>(INSPIRATIONS_KEY, []);
   const list = Array.isArray(stored)
-    ? stored.filter((item): item is string => typeof item === 'string').slice(0, MAX_INSPIRATIONS)
+    ? [...new Set(stored.filter((item): item is string => typeof item === 'string')
+        .map(id => id === 'flores-de-acucar-close' ? 'flores-de-acucar' : id))].slice(0, MAX_INSPIRATIONS)
     : [];
   memoryFallback = list;
   return [...list];

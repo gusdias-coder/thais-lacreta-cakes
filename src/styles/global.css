@@ -693,6 +693,8 @@ button.text-link {
 }
 
 html.js:not(.veil-done) .veil {
+  opacity: .26;
+  animation: veil-fade .85s forwards;
   display: block;
   position: fixed;
   inset: 0;
@@ -701,6 +703,8 @@ html.js:not(.veil-done) .veil {
   pointer-events: none;
 }
 
+@keyframes veil-fade { 85% { opacity: .12 } to { opacity: 0; visibility: hidden } }
+.veil__mark { display: none !important }
 .veil__panel {
   position: absolute;
   top: 0;
@@ -1275,7 +1279,7 @@ html.menu-open body {
 /* --------------------------------------------------------------------------
    Revelações progressivas e imagens
    -------------------------------------------------------------------------- */
-.js [data-reveal] {
+.revealing [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 22px, 0);
   transition:
@@ -1287,7 +1291,8 @@ html.menu-open body {
   transform: none;
 }
 
-.js [data-reveal].is-visible {
+.revealing [data-reveal]:focus-within,
+.revealing [data-reveal].is-visible {
   opacity: 1;
   transform: none;
 }
@@ -1356,7 +1361,7 @@ html.menu-open body {
     scroll-behavior: auto !important;
   }
 
-  .js [data-reveal] {
+  .revealing [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
   }

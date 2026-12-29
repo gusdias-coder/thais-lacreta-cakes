@@ -1,5 +1,6 @@
 import {
   INSPIRATIONS_EVENT,
+  MAX_INSPIRATIONS,
   getSavedInspirations,
   toggleInspiration,
 } from '../lib/inspirations-store';
@@ -56,7 +57,7 @@ function setupSaveButtons(): void {
     if (!id) return;
     const result = toggleInspiration(id);
     if (result.limitReached) {
-      showToast('Você já salvou 8 inspirações. Remova uma para adicionar outra.');
+      showToast(`Você já salvou ${MAX_INSPIRATIONS} inspirações. Remova uma para adicionar outra.`);
       return;
     }
     const title = button.dataset.saveTitle || 'inspiração';
@@ -79,7 +80,7 @@ function updateSavedCounts(): void {
     el.hidden = count === 0;
   });
   document.querySelectorAll<HTMLElement>('[data-saved-label]').forEach((el) => {
-    el.textContent = count === 0 ? 'Nenhuma inspiração salva' : `${count} inspiração${count > 1 ? 'ões' : ''} salva${count > 1 ? 's' : ''}`;
+    el.textContent = count === 0 ? 'Nenhuma inspiração salva' : `${count} ${count > 1 ? 'inspirações' : 'inspiração'} salva${count > 1 ? 's' : ''}`;
   });
 }
 
@@ -106,7 +107,7 @@ function setupHeader(): void {
     ).filter((el) => el.offsetParent !== null || el === document.activeElement);
 
   const open = () => {
-    lastFocused = document.activeElement as HTMLElement | null;
+    lastFocused = toggle;
     menu.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
     document.documentElement.classList.add('menu-open');
@@ -120,7 +121,7 @@ function setupHeader(): void {
     toggle.setAttribute('aria-expanded', 'false');
     document.documentElement.classList.remove('menu-open');
     window.setTimeout(() => {
-      menu.hidden = true;
+      if (toggle.getAttribute('aria-expanded') !== 'true') menu.hidden = true;
     }, 260);
     if (restoreFocus) (lastFocused || toggle).focus();
   };
@@ -174,6 +175,7 @@ function setupReveals(): void {
     items.forEach((item) => item.classList.add('is-visible'));
     return;
   }
+  document.documentElement.classList.add("revealing");
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -183,7 +185,7 @@ function setupReveals(): void {
         }
       });
     },
-    { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
+    { threshold: 0, rootMargin: '0px 0px -6% 0px' },
   );
   items.forEach((item) => observer.observe(item));
 }

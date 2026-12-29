@@ -85,6 +85,7 @@ const ratios = ['4 / 5', '4 / 5', '3 / 4', '4 / 5', '4 / 5', '4 / 5', '4 / 5', '
         </fieldset>
 
         <div class="filters__status">
+          <button type="button" class="chip" data-only-saved aria-pressed="false">Só as salvas</button>
           <p class="filters__count" data-portfolio-count aria-live="polite" aria-atomic="true">10 referências</p>
           <button class="text-link filters__clear" type="button" data-portfolio-clear hidden>
             <Icon name="reset" size={14} />
@@ -219,7 +220,8 @@ const ratios = ['4 / 5', '4 / 5', '3 / 4', '4 / 5', '4 / 5', '4 / 5', '4 / 5', '
   <dialog class="lightbox" data-lightbox aria-labelledby="lightbox-title">
     <div class="lightbox__panel">
       <header class="lightbox__bar">
-        <p class="folio" data-lightbox-counter>01 / 10</p>
+        <p class="folio" data-lightbox-counter aria-live="polite">01 / 10</p>
+        <button type="button" class="btn btn--sm btn--outline" data-zoom aria-pressed="false">Ampliar</button>
         <button class="icon-btn icon-btn--light" type="button" data-lightbox-close aria-label="Fechar ampliação">
           <Icon name="close" size={20} />
         </button>
@@ -234,7 +236,7 @@ const ratios = ['4 / 5', '4 / 5', '3 / 4', '4 / 5', '4 / 5', '4 / 5', '4 / 5', '
 
         <div class="lightbox__info">
           <p class="eyebrow eyebrow--plain">Referência ilustrativa</p>
-          <h2 class="h2 lightbox__title" id="lightbox-title" data-lightbox-title></h2>
+          <h2 class="h2 lightbox__title" id="lightbox-title" data-lightbox-title aria-live="polite"></h2>
           <p class="lightbox__meta small" data-lightbox-meta></p>
           <p class="text-muted" data-lightbox-caption></p>
           <p class="fine-print lightbox__alt" data-lightbox-alt></p>

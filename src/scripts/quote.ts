@@ -1072,12 +1072,7 @@ function initQuote(): void {
   window.addEventListener(INSPIRATIONS_EVENT, () => {
     renderSavedRefs();
     updateSummary();
-  });
-  window.addEventListener('storage', (event) => {
-    if (!event.key || event.key.startsWith('tlc.preview.')) {
-      renderSavedRefs();
-      updateSummary();
-    }
+    if (currentStep === 6) renderReview();
   });
 
   /* ---------------------------------------------------------------- */
