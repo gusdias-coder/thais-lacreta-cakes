@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#44352E"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-style="italic" fill="#DCC8A5">tl</text>
-  <path d="M14 47h36" stroke="#DCC8A5" stroke-width="1" opacity=".55"/>
-</svg>

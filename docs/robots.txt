@@ -1,3 +1,0 @@
-# Prévia privada e demonstrativa: não indexar.
-User-agent: *
-Disallow: /
