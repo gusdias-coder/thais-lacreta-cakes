@@ -13,7 +13,7 @@ const quoteCurrent = isCurrentPath(currentPath, '/orcamento/');
 
 <header class="site-header" data-header>
   <div class="container site-header__inner">
-    <a class="brand" href={toBase('/')} aria-label={`${site.name} — página inicial`}>
+    <a class="brand" href={toBase('/')} aria-label={`${site.shortName} ${site.signatureSub} — página inicial`}>
       <span class="brand__name">Thais Lacreta</span>
       <span class="brand__sub">cakes · atelier</span>
     </a>
@@ -25,7 +25,7 @@ const quoteCurrent = isCurrentPath(currentPath, '/orcamento/');
             const active = isCurrentPath(currentPath, item.href);
             return (
               <li>
-                <a class:list={['site-nav__link', { 'is-active': active }]} href={toBase(item.href)} aria-current={active ? 'page' : undefined}>
+                <a tabindex="0" class:list={['site-nav__link', { 'is-active': active }]} href={toBase(item.href)} aria-current={active ? 'page' : undefined}>
                   {item.label}
                   {'showSavedCount' in item && item.showSavedCount && (
                     <span class="nav-count" data-saved-count hidden>0</span>
@@ -68,7 +68,7 @@ const quoteCurrent = isCurrentPath(currentPath, '/orcamento/');
           const active = isCurrentPath(currentPath, item.href);
           return (
             <li>
-              <a class:list={['mobile-menu__link', { 'is-active': active }]} href={toBase(item.href)} aria-current={active ? 'page' : undefined}>
+              <a tabindex="0" class:list={['mobile-menu__link', { 'is-active': active }]} href={toBase(item.href)} aria-current={active ? 'page' : undefined}>
                 <span class="mobile-menu__num">{String(index + 1).padStart(2, '0')}</span>
                 <span>{item.label}</span>
                 {'showSavedCount' in item && item.showSavedCount && (
@@ -83,7 +83,7 @@ const quoteCurrent = isCurrentPath(currentPath, '/orcamento/');
   </nav>
 
   <div class="mobile-menu__foot container">
-    <a class="btn btn--light btn--block" href={toBase('/orcamento/')}>
+    <a tabindex="0" class="btn btn--light btn--block" href={toBase('/orcamento/')}>
       Solicitar orçamento
       <Icon name="arrow-right" size={16} />
     </a>

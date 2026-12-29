@@ -116,7 +116,7 @@ const gestures = [
             image={images['cake-classic-three-tier']}
             alt="Bolo de casamento branco de três andares com detalhes de pérolas e flores brancas sobre suporte de vidro."
             ratio="4 / 5"
-            position="50% 42%"
+            position="50% 33%"
             sizes="(min-width: 1280px) 460px, (min-width: 740px) 42vw, (min-width: 600px) 544px, 92vw"
             widths={[360, 480, 640, 720, 960, 1200]}
             loading="eager"
@@ -207,8 +207,9 @@ const gestures = [
                   alt={slide.alt}
                   ratio="3 / 4"
                   position={slide.position}
-                  sizes="(min-width: 1024px) 34vw, 78vw"
-                  widths={[420, 560, 720, 900]}
+                  sizes="(min-width: 1024px) min(28vw, 370px), min(78vw, 365px)"
+                  widths={[360, 480, 640, 720, 960, 1200]}
+                  quality={index === 0 ? 77 : 65}
                 />
                 <button type="button" class="horizon-save" data-save-inspiration={slide.id} data-save-title={slide.title} aria-pressed="false"><Icon name="bookmark" size={16} /><span data-save-label>Salvar</span></button>
                 <span class="horizon-slide__folio">{String(index + 1).padStart(2, '0')}</span>
@@ -343,7 +344,7 @@ const gestures = [
           Começar meu pedido
           <Icon name="arrow-right" size={16} />
         </a>
-        <p class="small text-muted">Leva de 3 a 5 minutos. Você revisa antes de copiar e nada é enviado.</p>
+        <p class="small text-muted">Revise e copie o resumo. Nada é enviado pelo site.</p>
       </div>
     </div>
   </section>

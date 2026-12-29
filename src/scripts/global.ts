@@ -43,7 +43,7 @@ function syncSaveButtons(): void {
     if (label) label.textContent = saved ? 'Salva' : 'Salvar';
     button.setAttribute(
       'aria-label',
-      saved ? `Remover das inspirações salvas: ${title}` : `Salvar nas minhas inspirações: ${title}`,
+      saved ? `Salva · remover das inspirações: ${title}` : `Salvar nas minhas inspirações: ${title}`,
     );
   });
 }

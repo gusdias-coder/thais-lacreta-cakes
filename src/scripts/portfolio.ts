@@ -120,7 +120,7 @@ function setupLightbox(): void {
 
   const render = (): void => {
     setZoom(false);
-    dialog.querySelector('.lightbox__body')?.scrollTo(0, 0);
+    dialog.querySelectorAll('.lightbox__body, .lightbox__info').forEach(el => el.scrollTo(0, 0));
     if (visibleIndexes.length === 0) return;
     currentPos = Math.max(0, Math.min(visibleIndexes.length - 1, currentPos));
     const itemIndex = visibleIndexes[currentPos];

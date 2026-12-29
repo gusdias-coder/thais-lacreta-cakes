@@ -62,7 +62,6 @@ export const pendingFacts = [
   'Entrega, retirada, montagem no local e área atendida.',
   'Alergênicos, opções para restrições alimentares e risco de contaminação cruzada.',
   'Endereço exato, horário de atendimento e se há atendimento presencial.',
-  'Fotos, logo atual e depoimentos autorizados para publicação.',
 ];
 
 export const prepareChecklist = [
@@ -229,7 +228,7 @@ export const faqGroups: FaqGroup[] = [
         question: 'O que é esta prévia?',
         status: 'previa',
         answer:
-          'É uma demonstração comercial privada, ainda não oficial, criada para a Thais conhecer a proposta. As fotos são ilustrativas do banco Pexels e não retratam trabalhos do atelier; o pedido é montado e copiado no seu navegador, sem envio de dados.',
+          'Esta é uma prévia não oficial para apresentar o site à Thais. As fotos são ilustrativas do banco Pexels e não retratam trabalhos do atelier; o pedido é montado e copiado no seu navegador, sem envio de dados.',
       },
       {
         id: 'fotos-sao-da-thais',

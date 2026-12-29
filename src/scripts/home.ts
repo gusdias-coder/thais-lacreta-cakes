@@ -116,7 +116,8 @@ function initHorizon(): void {
     const max = maxScroll();
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     const step = trigger ? max / (slides.length - 1) : slides[0].offsetWidth + gap;
-    const left = Math.min(max, Math.max(0, track.scrollLeft + direction * step));
+    const position = trigger ? (direction > 0 ? Math.floor(track.scrollLeft / step + .02) : Math.ceil(track.scrollLeft / step - .02)) * step : track.scrollLeft;
+    const left = Math.min(max, Math.max(0, position + direction * step));
     if (Math.abs(left - track.scrollLeft) < 2) return;
     const behavior = reducedMotion.matches ? 'instant' : 'smooth';
     if (trigger) window.scrollTo({ top: trigger.start + left, behavior });

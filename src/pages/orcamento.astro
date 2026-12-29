@@ -95,8 +95,11 @@ import { toBase } from '../lib/paths';
             </div>
             <div>
               <dt>Inspirações salvas</dt>
-              <dd data-mini-saved>0</dd></div><div><dt>Cores</dt><dd data-mini-colors>A definir</dd></div><div><dt>Sabores</dt><dd data-mini-flavors>A definir</dd></div><div><dt>Complementos</dt><dd data-mini-extras>Sem extras</dd>
+              <dd data-mini-saved>0</dd>
             </div>
+            <div><dt>Cores</dt><dd data-mini-colors>A definir</dd></div>
+            <div><dt>Sabores</dt><dd data-mini-flavors>A definir</dd></div>
+            <div><dt>Complementos</dt><dd data-mini-extras>Sem extras</dd></div>
           </dl>
         </div>
       </aside>
@@ -129,7 +132,7 @@ import { toBase } from '../lib/paths';
                     <button
                       class="stepper__btn"
                       type="button"
-                      data-step-target={step.id} aria-label={`Etapa ${step.id} · ${step.title}`}
+                      data-step-target={step.id} aria-label={`Etapa ${String(step.id).padStart(2, '0')} ${step.short}`}
                       aria-current={index === 0 ? 'step' : undefined}
                       disabled={index !== 0}
                     >
@@ -166,7 +169,10 @@ import { toBase } from '../lib/paths';
               <div><dt>Local</dt><dd data-mini-city>A definir</dd></div>
               <div><dt>Convidados</dt><dd data-mini-guests>A definir</dd></div>
               <div><dt>Estilo</dt><dd data-mini-styles>A definir</dd></div>
-              <div><dt>Inspirações salvas</dt><dd data-mini-saved>0</dd></div><div><dt>Cores</dt><dd data-mini-colors>A definir</dd></div><div><dt>Sabores</dt><dd data-mini-flavors>A definir</dd></div><div><dt>Complementos</dt><dd data-mini-extras>Sem extras</dd></div>
+              <div><dt>Inspirações salvas</dt><dd data-mini-saved>0</dd></div>
+              <div><dt>Cores</dt><dd data-mini-colors>A definir</dd></div>
+              <div><dt>Sabores</dt><dd data-mini-flavors>A definir</dd></div>
+              <div><dt>Complementos</dt><dd data-mini-extras>Sem extras</dd></div>
             </dl>
           </details>
 

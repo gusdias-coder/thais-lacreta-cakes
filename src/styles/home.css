@@ -42,21 +42,21 @@
   justify-items: start;
 }
 
-.hero__title {
+.hero .hero__title {
   max-width: 100%;
   font-size: clamp(2rem, 10.1vw, 4rem);
   line-height: 0.94;
   letter-spacing: -0.025em;
 }
 
-.hero__title em {
+.hero .hero__title em {
   display: block;
   margin-top: 0.08em;
   font-weight: 300;
   color: var(--bronze);
 }
 
-.hero__lead {
+.hero .hero__lead {
   max-width: 34rem;
 }
 
@@ -124,9 +124,10 @@
 .horizon.is-pinned .horizon-slide__media .img-frame { width: 100%; max-height: calc(100vh - 430px) }
 
 .hero__frame .img-frame {
+  isolation: isolate;
   box-shadow: 0 26px 54px -32px rgba(59,36,20,.48);
 }
-.hero__title em { font-weight: 400; }
+.hero .hero__title em { font-weight: 400; }
 .hero__frame::after {
   content: "";
   position: absolute;
@@ -137,7 +138,7 @@
 @media (max-width: 1023px) {
   .hero__copy { gap: .85rem; }
   .hero__grid { gap: 1.6rem; }
-  .hero__lead { font-size: 1rem; line-height: 1.55; }
+  .hero .hero__lead { font-size: 1rem; line-height: 1.55; }
   .hero__actions { gap: .4rem 1rem; }
   .hero__note { display: none; }
   .hero__visual { max-width: 34rem; }
@@ -145,11 +146,11 @@
 }
 @media (min-width: 740px) and (max-width: 1023px) {
   .hero__grid { grid-template-columns: 1fr .95fr; }
-  .hero__title { font-size: 5.1vw; }
+  .hero .hero__title { font-size: 5.1vw; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero__title, .hero__lead { animation: silk-rise .85s var(--ease-silk) both; }
-  .hero__lead { animation-delay: .09s; }
+  .hero .hero__title, .hero .hero__lead { animation: silk-rise .85s var(--ease-silk) both; }
+  .hero .hero__lead { animation-delay: .09s; }
   .hero__frame picture { animation: silk-in 1.35s var(--ease-silk) both; }
   .is-visible .img-frame picture { animation: silk-in .9s var(--ease-silk); }
   .chip:active, .btn:active, .horizon-save:active { transform: scale(.98); }
@@ -199,8 +200,8 @@
     padding-block: 1rem;
   }
 
-  .hero__title {
-    font-size: clamp(3.2rem, 4.95vw, 4.45rem);
+  .hero .hero__title {
+    font-size: clamp(3rem, 4.65vw, 4.12rem);
   }
 
   .hero__visual {
@@ -286,7 +287,7 @@
 /* --------------------------------------------------------------------------
    5. Início — Galeria horizontal (horizon)
    -------------------------------------------------------------------------- */
-.horizon {
+.section.horizon {
   --horizon-edge: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
   padding-block: 0;
   overflow: clip;
@@ -678,7 +679,7 @@
   }
 
   .js .gesture {
-    opacity: 0.5;
+    opacity: .94;
     transition: opacity 0.55s var(--ease-silk);
   }
 

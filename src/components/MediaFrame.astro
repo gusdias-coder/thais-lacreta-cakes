@@ -11,6 +11,7 @@ interface Props {
   widths?: number[];
   loading?: 'lazy' | 'eager';
   priority?: boolean;
+  quality?: number;
   class?: string;
   pictureClass?: string;
 }
@@ -24,6 +25,7 @@ const {
   widths = [320, 480, 640, 800, 1000, 1280],
   loading = 'lazy',
   priority = false,
+  quality = priority ? 77 : 72,
   class: className = '',
   pictureClass = '',
 } = Astro.props;
@@ -39,7 +41,7 @@ const {
     alt={alt}
     formats={['avif', 'webp']}
     fallbackFormat="webp"
-    quality={priority ? 77 : 72}
+    quality={quality}
     widths={widths}
     sizes={sizes}
     loading={loading}
